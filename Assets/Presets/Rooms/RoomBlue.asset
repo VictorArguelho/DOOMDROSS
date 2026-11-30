@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b358b6608b3f34448c483a007d0d8d7, type: 3}
+  m_Name: RoomBlue
+  m_EditorClassIdentifier: Assembly-CSharp::RoomConfig
+  _wallSprite: {fileID: 1220308945, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  _doorSprite: {fileID: -1613743242, guid: bfe77fa9b82c7564499e96da4dc579c5, type: 3}
+  _groundSprites:
+  - {fileID: -1457613742, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: -1316496123, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 158908039, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: -1650075045, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: -1922103355, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: -1021492656, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  - {fileID: 2137434317, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b358b6608b3f34448c483a007d0d8d7, type: 3}
+  m_Name: RoomGreen
+  m_EditorClassIdentifier: Assembly-CSharp::RoomConfig
+  _wallSprite: {fileID: 2802986828697325111, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  _doorSprite: {fileID: 1615313635275909200, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+  _groundSprites:
+  - {fileID: -2035194752, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1400353887, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: 142636224, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1820700105, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1746932523, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1541472564, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
+  - {fileID: -1762346130, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
