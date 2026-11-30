@@ -5,12 +5,12 @@ using UnityEngine;
 public class Floor : MonoBehaviour
 {
     [SerializeField] private GameObject _roomPrefab;
-    [SerializeField] private FloorConfig _floorConfig;
+    private FloorConfig _floorConfig;
     private Vector2Int[] _layout;
 
-    [ContextMenu("GenerateFloor")]
-    public void Generate()
+    public void Generate(FloorConfig floorConfig)
     {
+        _floorConfig = floorConfig;
         _layout = 
             MapLayoutGenerator.GenerateLayout(
                 Random.Range(

@@ -44,6 +44,9 @@ TagManager:
   - name: Room
     uniqueID: 2967313399
     locked: 0
+  - name: Player
+    uniqueID: 2617129333
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
