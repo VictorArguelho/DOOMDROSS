@@ -1,7 +1,6 @@
-﻿using Unity.VisualScripting;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private Floor _floor;
     [SerializeField] private FloorConfig _floorConfig;
@@ -10,11 +9,6 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         _floor.Generate(_floorConfig);
-    }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
-            PauseManager.TogglePause();
+        InputManager.Instance.OnTogglePause += () => PauseManager.TogglePause();
     }
 }

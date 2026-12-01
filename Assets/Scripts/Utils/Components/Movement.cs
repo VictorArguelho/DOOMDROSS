@@ -3,10 +3,14 @@
 [RequireComponent(typeof(Rigidbody2D))]
 public class Movement : PausableBehaviour
 {
-    public float Speed { get; set; } = 1f;
-    public Vector2 Direction { get; private set; } = Vector2.zero;
-
     private Rigidbody2D _rigidbody;
+
+    public float Speed { get; set; } = 1f;
+    public Direction Direction { get; set; } = Direction.Zero;
+    public float ExternalVelocityDecayRate { get; set; } = 1f;
+
+    public Vector2 ExternalVelocity { get; private set; }
+    public Vector2 Velocity => Direction * Speed + ExternalVelocity;
 
     override protected void Awake()
     {
@@ -14,18 +18,26 @@ public class Movement : PausableBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
     }
 
-    protected override void UnpausedUpdate() =>
-        _rigidbody.linearVelocity = Direction * Speed;
+    protected override void UnpausedUpdate()
+    {
+        ExternalVelocity = Vector2.MoveTowards(
+            ExternalVelocity, 
+            Vector2.zero, 
+            ExternalVelocityDecayRate * Time.deltaTime
+        );
+
+        _rigidbody.linearVelocity = Velocity;
+    }
 
     protected override void PausedUpdate() =>
         _rigidbody.linearVelocity = Vector2.zero;
 
-    public void SetDirection(Vector2 direction) =>
-        Direction = direction.normalized;
+    public void AddImpulse(Direction direction, float force) =>
+        ExternalVelocity += direction.Vector * force;
 
-    public void SetDirection(float degress) =>
-        SetDirection(new Vector2(
-            Mathf.Cos(degress * Mathf.Deg2Rad), 
-            Mathf.Sin(degress * Mathf.Deg2Rad))
-        );
+    public void Reflect(Vector2 normal)
+    {
+        Direction = new Direction(Vector2.Reflect(Direction.Vector, normal));
+        ExternalVelocity = Vector2.Reflect(ExternalVelocity, normal);
+    }  
 }

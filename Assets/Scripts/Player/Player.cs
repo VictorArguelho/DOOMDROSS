@@ -8,6 +8,7 @@ public class Player : PausableBehaviour
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
     private Movement _movement;
+    private Holder _holder;
 
     protected override void Awake()
     {
@@ -16,6 +17,7 @@ public class Player : PausableBehaviour
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
         _movement = GetComponent<Movement>();
+        _holder = GetComponentInChildren<Holder>();
 
         OnPause += () => _animator.speed = 0f;
         OnUnpause += () => _animator.speed = 1f;
@@ -24,16 +26,23 @@ public class Player : PausableBehaviour
     private void Start()
     {
         _movement.Speed = 5f;
+        InputManager.Instance.OnDropGun += () => _holder.TryRelease();
     }
 
     protected override void UnpausedUpdate()
     {
-        _movement.SetDirection(
-            InputManager.GetPlayerMovementInput());
+        _movement.Direction = InputManager.GetPlayerMovementInput();
+        _holder.Direction = InputManager.GetPlayerToMouseDirection(transform.position);
 
-        if (_movement.Direction.x != 0)
-            _spriteRenderer.flipX = _movement.Direction.x < 0;
+        if (_movement.Direction.Vector.x != 0)
+            _spriteRenderer.flipX = _movement.Direction.Vector.x < 0;
 
-        _animator.SetBool("IsMoving", _movement.Direction.sqrMagnitude > 0);
+        _animator.SetBool("IsMoving", _movement.Direction.Vector.sqrMagnitude > 0);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent<Holdable>(out var holdable))
+            _holder.TryHold(holdable);
     }
 }

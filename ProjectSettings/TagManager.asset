@@ -47,6 +47,9 @@ TagManager:
   - name: Player
     uniqueID: 2617129333
     locked: 0
+  - name: UI
+    uniqueID: 1033172583
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
