@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public static class MapLayoutGenerator
+public static class Layout
 {
     private static readonly Vector2Int[] DIRECTIONS = new Vector2Int[4]
     {
@@ -17,6 +17,9 @@ public static class MapLayoutGenerator
 
     public static Vector2Int[] GenerateLayout(int roomCount)
     {
+        if (roomCount <= 0)
+            return new Vector2Int[0];
+
         _rooms = new Vector2Int[roomCount];
         _rooms[0] = Vector2Int.zero;
         _addedRooms = 1;

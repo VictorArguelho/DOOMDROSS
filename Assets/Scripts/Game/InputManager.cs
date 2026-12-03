@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class InputManager : Singleton<InputManager>
 {
+    private static Camera _camera;
     public event Action OnDropGun;
     public event Action OnTogglePause;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        _camera = Camera.main;
+    }
 
     public static Direction GetPlayerMovementInput()
     {
@@ -14,7 +21,7 @@ public class InputManager : Singleton<InputManager>
     }
 
     public static Vector2 GetMousePosition() =>
-        Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        _camera.ScreenToWorldPoint(Input.mousePosition);
 
     public static Direction GetPlayerToMouseDirection(Vector2 playerPosition) =>
         new(GetMousePosition() - playerPosition);

@@ -13,6 +13,12 @@ public static class PauseManager
         OnUnpause += pausable.Unpause;
     }
 
+    public static void UnregisterPausable(PausableBehaviour pausable)
+    {
+        OnPause -= pausable.Pause;
+        OnUnpause -= pausable.Unpause;
+    }
+
     public static void TogglePause()
     {
         if (IsPaused)

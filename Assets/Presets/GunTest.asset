@@ -15,4 +15,5 @@ MonoBehaviour:
   _holdDistance: 1
   _hitboxSize: {x: 0.6, y: 0.5}
   _size: 1
-  _releaseForce: 5
+  _releaseForce: 6
+  _spinForce: 1000

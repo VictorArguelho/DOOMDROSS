@@ -12,7 +12,7 @@ public class Floor : MonoBehaviour
     {
         _floorConfig = floorConfig;
         _layout = 
-            MapLayoutGenerator.GenerateLayout(
+            Layout.GenerateLayout(
                 Random.Range(
                     _floorConfig.MinRoomCount, 
                     _floorConfig.MaxRoomCount + 1

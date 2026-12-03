@@ -26,7 +26,10 @@ public class Player : PausableBehaviour
     private void Start()
     {
         _movement.Speed = 5f;
-        InputManager.Instance.OnDropGun += () => _holder.TryRelease();
+        InputManager.Instance.OnDropGun += () =>
+        {
+            var a = _holder.TryRelease();
+        };
     }
 
     protected override void UnpausedUpdate()
@@ -40,9 +43,9 @@ public class Player : PausableBehaviour
         _animator.SetBool("IsMoving", _movement.Direction.Vector.sqrMagnitude > 0);
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.TryGetComponent<Holdable>(out var holdable))
+        if (collision.gameObject.TryGetComponent<Holdable>(out var holdable))
             _holder.TryHold(holdable);
     }
 }

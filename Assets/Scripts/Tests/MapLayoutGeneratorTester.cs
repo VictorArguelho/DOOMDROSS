@@ -21,7 +21,7 @@ public class MapLayoutGeneratorTester : MonoBehaviour
 
     private void SpawnLayout(int roomCount)
     {
-        var layout = MapLayoutGenerator.GenerateLayout(roomCount);
+        var layout = Layout.GenerateLayout(roomCount);
         foreach (var room in layout)
             Instantiate(square, new Vector3(room.x, room.y), Quaternion.identity);
     }

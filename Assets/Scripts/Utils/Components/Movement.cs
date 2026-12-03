@@ -5,9 +5,20 @@ public class Movement : PausableBehaviour
 {
     private Rigidbody2D _rigidbody;
 
-    public float Speed { get; set; } = 1f;
+    private float _speed = 1f;
+    private float _externalVelocityDecayRate = 1f;
+
+    public float Speed
+    {
+        get => _speed;
+        set => _speed = Mathf.Max(0f, value);
+    }
     public Direction Direction { get; set; } = Direction.Zero;
-    public float ExternalVelocityDecayRate { get; set; } = 1f;
+    public float ExternalVelocityDecayRate 
+    { 
+        get => _externalVelocityDecayRate;
+        set => _externalVelocityDecayRate = Mathf.Max(0f, value);
+    }
 
     public Vector2 ExternalVelocity { get; private set; }
     public Vector2 Velocity => Direction * Speed + ExternalVelocity;
