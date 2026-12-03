@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Bazuca_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 77c8d5ea7c7498241b82f37b771e9cc9, type: 2}
-  _sprites:
-  - {fileID: -4328273562849172146, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
-  - {fileID: -1444929396, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
-  - {fileID: -599140413, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
-  _animDuration: 0.2
+  _animation:
+    _frames:
+    - {fileID: -4328273562849172146, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
+    - {fileID: -1444929396, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
+    - {fileID: -599140413, guid: b5513fa9826c5e540a7f3178991cd155, type: 3}
+    _duration: 0.2

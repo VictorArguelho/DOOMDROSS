@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Ak47_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: f4bad22dae38d284f87c5a73d321ead3, type: 2}
-  _sprites:
-  - {fileID: 2479994051355209481, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
-  - {fileID: 981891318627979310, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
-  - {fileID: -1273751363, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
-  _animDuration: 0.2
+  _animation:
+    _frames:
+    - {fileID: 2479994051355209481, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
+    - {fileID: 981891318627979310, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
+    - {fileID: -1273751363, guid: 253e1747cf2cf62489002508de933c5a, type: 3}
+    _duration: 0.2

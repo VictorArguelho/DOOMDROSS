@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Sniper_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 4e7b1539686d78445af25667c1ef4292, type: 2}
-  _sprites:
-  - {fileID: -7627819191866995224, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
-  - {fileID: -3204378973150756632, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
-  - {fileID: -2496896242779019915, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
-  - {fileID: 793739720, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
-  _animDuration: 0.25
+  _animation:
+    _frames:
+    - {fileID: -7627819191866995224, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+    - {fileID: -3204378973150756632, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+    - {fileID: -2496896242779019915, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+    - {fileID: 793739720, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+    _duration: 0.25

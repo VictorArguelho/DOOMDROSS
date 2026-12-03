@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Uzi_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 99c0b0d4b92958948a292cb41d2b2b1b, type: 2}
-  _sprites:
-  - {fileID: 6446061410222754207, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
-  - {fileID: 8672426274089661381, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
-  - {fileID: 299978702, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
-  _animDuration: 0.2
+  _animation:
+    _frames:
+    - {fileID: 6446061410222754207, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
+    - {fileID: 8672426274089661381, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
+    - {fileID: 299978702, guid: c89a07fa54dabe6428ec9f55d0e6cf3f, type: 3}
+    _duration: 0.2

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Magnum_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 281b2b91e131e4146b288b2a276b43ef, type: 2}
-  _sprites:
-  - {fileID: 1940554103, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
-  - {fileID: 349437298, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
-  - {fileID: -247398491, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
-  - {fileID: 1615171246, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
-  _animDuration: 0.25
+  _animation:
+    _frames:
+    - {fileID: 1940554103, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
+    - {fileID: 349437298, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
+    - {fileID: -247398491, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
+    - {fileID: 1615171246, guid: bca7048b1f471204b8039f8ce14bf64c, type: 3}
+    _duration: 0.25

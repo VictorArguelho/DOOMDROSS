@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Shotgun_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 310a46ee9b1a7804fa12886db0ff9725, type: 2}
-  _sprites:
-  - {fileID: 1275589539659018210, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
-  - {fileID: 1700186755, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
-  - {fileID: 1666383969, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
-  _animDuration: 0.2
+  _animation:
+    _frames:
+    - {fileID: 1275589539659018210, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
+    - {fileID: 1700186755, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
+    - {fileID: 1666383969, guid: ef7e24a5fbb522945955cd26d3044b5a, type: 3}
+    _duration: 0.2

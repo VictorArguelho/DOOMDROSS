@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Minigun_Gun
   m_EditorClassIdentifier: Assembly-CSharp::GunConfig
   _weaponConfig: {fileID: 11400000, guid: 97044ba08ae08ac4eb146a429ce2409d, type: 2}
-  _sprites:
-  - {fileID: 3154442989572563356, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
-  - {fileID: -7681458166443232445, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
-  - {fileID: -912112372, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
-  _animDuration: 0.15
+  _animation:
+    _frames:
+    - {fileID: 3154442989572563356, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
+    - {fileID: -7681458166443232445, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
+    - {fileID: -912112372, guid: 39b36a84435150b49a009f9ae931a7bb, type: 3}
+    _duration: 0.15

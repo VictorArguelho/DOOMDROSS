@@ -1,31 +1,21 @@
 ﻿using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class Gun : Weapon
 {
     private GunConfig _gunConfig;
-    private ActivateAnimation _anim;
+    private SimpleAnimator _anim;
 
     public AmmoStorage AmmoStorage { get; set; }
-    public override Sprite DefaultSprite => _gunConfig.Sprites[0];
-
-    protected override void Update()
-    {
-        base.Update();
-
-        _anim.Update();
-    }
+    public override Sprite DefaultSprite => _gunConfig.Animation.Frames[0];
 
     public void Initialize(GunConfig config)
     {
         base.Initialize(config.WeaponConfig);
 
         _gunConfig = config;
-        _anim = new(
-            SpriteRenderer,
-            _gunConfig.Sprites[0],
-            _gunConfig.Sprites,
-            _gunConfig.AnimDuration
-        );
+        _anim = gameObject.AddComponent<SimpleAnimator>();
+        GetComponent<SpriteRenderer>().sprite = DefaultSprite;
     }
 
     protected override void Release()
@@ -36,7 +26,7 @@ public class Gun : Weapon
 
     protected override void PerformAttack()
     {
-        _anim.Activate();
+        _anim.ForcePlay(_gunConfig.Animation);
         base.PerformAttack();
     }
 
