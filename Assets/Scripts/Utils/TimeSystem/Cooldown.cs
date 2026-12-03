@@ -25,6 +25,7 @@ public class Cooldown : PausableBehaviour
 
     public bool IsRunning { get; private set; }
     public bool IsOnCooldown => IsRunning && Elapsed < Duration;
+    public bool IsReady => !IsOnCooldown;
     public float Remaining => Mathf.Max(0f, Duration - Elapsed);
     public float Progress => Duration > 0f ? Mathf.Clamp01(Elapsed / Duration) : 1f;
 

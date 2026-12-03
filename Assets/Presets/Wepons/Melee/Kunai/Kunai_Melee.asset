@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bfc163212bdfb043b9e43d1bac34ff3, type: 3}
+  m_Name: Kunai_Melee
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeConfig
+  _weaponConfig: {fileID: 11400000, guid: f0747e44f46b03a479a7b6ba7fbf83c7, type: 2}
+  _sprite: {fileID: -8491210270536088695, guid: 2ff90f32caf15764ebc39572b64d4c43, type: 3}
+  _durability: 15
+  _restoreCooldown: 20

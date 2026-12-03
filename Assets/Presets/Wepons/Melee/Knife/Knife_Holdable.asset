@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6845f7b9d9f49ed4cb6022cea7a6f45b, type: 3}
+  m_Name: Knife_Holdable
+  m_EditorClassIdentifier: Assembly-CSharp::HoldableConfig
+  _holdDistance: 0.8
+  _hitboxSize: {x: 1.1, y: 0.4}
+  _size: 0.8
+  _releaseForce: 6
+  _spinForce: 1000

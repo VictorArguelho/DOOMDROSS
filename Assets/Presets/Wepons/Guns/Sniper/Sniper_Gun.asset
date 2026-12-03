@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f2db6366337c9468f91379200c9a06, type: 3}
+  m_Name: Sniper_Gun
+  m_EditorClassIdentifier: Assembly-CSharp::GunConfig
+  _weaponConfig: {fileID: 11400000, guid: 4e7b1539686d78445af25667c1ef4292, type: 2}
+  _sprites:
+  - {fileID: -7627819191866995224, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+  - {fileID: -3204378973150756632, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+  - {fileID: -2496896242779019915, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+  - {fileID: 793739720, guid: 4c0e088875eed6c46ad64ab0f58c17bd, type: 3}
+  _animDuration: 0.25

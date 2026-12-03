@@ -4,7 +4,9 @@ using UnityEngine;
 public class InputManager : Singleton<InputManager>
 {
     private static Camera _camera;
-    public event Action OnDropGun;
+    public event Action OnAttack;
+    public event Action OnReload;
+    public event Action OnDropWeapon;
     public event Action OnTogglePause;
 
     protected override void Awake()
@@ -30,13 +32,19 @@ public class InputManager : Singleton<InputManager>
     {
         base.Update();
 
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.Space))
             OnTogglePause?.Invoke();
     }
 
     protected override void UnpausedUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-            OnDropGun?.Invoke();
+        if (Input.GetKeyDown(KeyCode.Q))
+            OnDropWeapon?.Invoke();
+
+        if (Input.GetMouseButton(0))
+            OnAttack?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.R))
+            OnReload?.Invoke();
     }
 }

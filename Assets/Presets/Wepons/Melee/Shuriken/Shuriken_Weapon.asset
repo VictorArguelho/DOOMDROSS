@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b4864b14ae55784d813d72b6bb4c0a8, type: 3}
+  m_Name: Shuriken_Weapon
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
+  _holdableConfig: {fileID: 11400000, guid: 835f5f96714e1594a860fdbc11c7cdb9, type: 2}
+  _projectileConfig: {fileID: 11400000, guid: a82ed247997df3a4ebb4aa8985e1fcda, type: 2}
+  _weaponTypeCode: 0
+  _weaponCode: 11
+  _damage: 15
+  _fireRate: 3
+  _recoil: 0.3
+  _knockback: 5
+  _projectileSpeed: 20
+  _attacksCount: 20
+  _reloadCooldown: 20

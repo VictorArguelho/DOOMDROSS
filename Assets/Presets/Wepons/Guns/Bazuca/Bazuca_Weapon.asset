@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b4864b14ae55784d813d72b6bb4c0a8, type: 3}
+  m_Name: Bazuca_Weapon
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
+  _holdableConfig: {fileID: 11400000, guid: c084e2fcadca0fb4c9b8aaedc50f09f2, type: 2}
+  _projectileConfig: {fileID: 11400000, guid: 085ccb087e3376f4f8e5244392468bfe, type: 2}
+  _weaponTypeCode: 1
+  _weaponCode: 6
+  _damage: 150
+  _fireRate: 10
+  _recoil: 4
+  _knockback: 5
+  _projectileSpeed: 15
+  _attacksCount: 1
+  _reloadCooldown: 2.5

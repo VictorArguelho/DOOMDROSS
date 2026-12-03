@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
+  m_Name: Kunai
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileConfig
+  _code: 6
+  _effects: 02000000
+  _sprite: {fileID: -645689361, guid: 2ff90f32caf15764ebc39572b64d4c43, type: 3}
+  _size: 0.8
+  _hitbox: {x: 1.1, y: 0.5}

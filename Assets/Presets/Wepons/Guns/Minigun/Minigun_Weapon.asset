@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b4864b14ae55784d813d72b6bb4c0a8, type: 3}
+  m_Name: Minigun_Weapon
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
+  _holdableConfig: {fileID: 11400000, guid: 84b3281a178d1374dbde3a200d75b8ac, type: 2}
+  _projectileConfig: {fileID: 11400000, guid: d08b53136cde7a2468118ddd0d6b4ac4, type: 2}
+  _weaponTypeCode: 1
+  _weaponCode: 7
+  _damage: 8
+  _fireRate: 15
+  _recoil: 0.4
+  _knockback: 5
+  _projectileSpeed: 35
+  _attacksCount: 100
+  _reloadCooldown: 5
