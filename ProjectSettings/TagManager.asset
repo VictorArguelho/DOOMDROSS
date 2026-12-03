@@ -50,11 +50,11 @@ TagManager:
   - name: Player
     uniqueID: 2617129333
     locked: 0
-  - name: Weapon
-    uniqueID: 1121736835
-    locked: 0
   - name: Projectile
     uniqueID: 3829242609
+    locked: 0
+  - name: Weapon
+    uniqueID: 1121736835
     locked: 0
   - name: UI
     uniqueID: 1033172583

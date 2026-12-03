@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6b584de3d8005d0419f621818ed973fb, type: 3}
-  m_Name: FloorConfig
+  m_Name: Floor1
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfig
   _roomConfig: {fileID: 11400000, guid: d2863147fb9117d4aba43ee4db136cb4, type: 2}
   _minRoomCount: 10

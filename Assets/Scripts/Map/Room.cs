@@ -1,21 +1,46 @@
-using System.Linq;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Room : MonoBehaviour
 {
-    [SerializeField] private RoomConfig _config;
-    [SerializeField] private DirectionCode[] _doors;
+    private Door[] _doors;
 
-    [ContextMenu("Initialize Room")]
-    public void InitializeRoom() =>
-        Initialize(_config, _doors);
+    public bool IsDoorsOpen { get; private set; }
+
+    public event Action<Direction> OnPlayerExit;
+    public event Action OnDoorsOpen;
+    public event Action OnDoorsClose;
 
     public void Initialize(RoomConfig config, DirectionCode[] doors)
     {
         SetWallsSprite(config.WallSprite);
-        ConfigDoors(doors);
-        SetDoorsSprite(config.DoorSprite);
+        ConfigDoors(config.DoorOpenAnimation, doors);
         CreateGround(config.GroundSprites);
+    }
+
+    public void OpenDoors()
+    {
+        if (IsDoorsOpen)
+            return; 
+
+        foreach (var door in _doors)
+            door.Open();
+
+        IsDoorsOpen = true;
+        OnDoorsOpen?.Invoke();
+    }
+
+    public void CloseDoors()
+    {
+        if (!IsDoorsOpen)
+            return;
+
+        foreach (var door in _doors)
+            door.Close();
+
+        IsDoorsOpen = false;
+        OnDoorsClose?.Invoke();
     }
 
     private void SetWallsSprite(Sprite sprite)
@@ -27,23 +52,31 @@ public class Room : MonoBehaviour
         }
     }
 
-    private void ConfigDoors(DirectionCode[] positions)
+    private void ConfigDoors(Animation openAnimation, DirectionCode[] positions)
     {
-        var stringPositions = positions.Select(dir => dir.DirectionCodeToString()).ToArray();
-        var doors = transform.Find("Doors")
-            .GetComponentsInChildren<Transform>(true)
-            .Where(t => t != transform.Find("Doors"));
+        var doorsPositions = new Dictionary<string, DirectionCode>();
 
+        foreach (var position in positions)
+            doorsPositions.Add(Extensions.ToString(position), position);
+
+        var doors = GetComponentsInChildren<Door>(true);
+
+        var visibleDoors = new List<Door>();
         foreach (var door in doors)
-            door.gameObject.SetActive(
-                stringPositions.Contains(door.name));
-    }
+        {
+            if (doorsPositions.TryGetValue(door.name, out var direction))
+            {
+                door.gameObject.SetActive(true);
+                door.Initialize(direction, openAnimation);
+                door.OnPlayerEnter += (directionCode) => OnPlayerExit?.Invoke(directionCode.ToDirection());
+                visibleDoors.Add(door);
+            }
+            else
+                door.gameObject.SetActive(false);
+        }
+        _doors = visibleDoors.ToArray();
 
-    private void SetDoorsSprite(Sprite sprite)
-    {
-        var doors = transform.Find("Doors").GetComponentsInChildren<SpriteRenderer>();
-        foreach (var sr in doors)
-            sr.sprite = sprite;
+        IsDoorsOpen = false;
     }
 
     private void CreateGround(Sprite[] sprites)
@@ -59,7 +92,7 @@ public class Room : MonoBehaviour
                 tile.transform.SetParent(ground);
                 tile.transform.localPosition = transform.position + new Vector3(x, y, 0);
                 var sr = tile.AddComponent<SpriteRenderer>();
-                sr.sprite = sprites[Random.Range(0, sprites.Length)];
+                sr.sprite = sprites[UnityEngine.Random.Range(0, sprites.Length)];
             }
         }
     }

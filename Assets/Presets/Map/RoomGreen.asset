@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: RoomGreen
   m_EditorClassIdentifier: Assembly-CSharp::RoomConfig
   _wallSprite: {fileID: 2802986828697325111, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
-  _doorSprite: {fileID: 1615313635275909200, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+  _doorOpenAnimation:
+    _frames:
+    - {fileID: 1615313635275909200, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    - {fileID: 1385646658, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    - {fileID: 657970353, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    - {fileID: 541152593, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    - {fileID: 510257739, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    - {fileID: 2091983374, guid: 6795ec6e81835d045bdb827d90cb5b64, type: 3}
+    _duration: 0.15
   _groundSprites:
   - {fileID: -2035194752, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}
   - {fileID: -1400353887, guid: d71d847fd52bbda4f9df7c97e105d001, type: 3}

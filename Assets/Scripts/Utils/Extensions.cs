@@ -1,6 +1,6 @@
 ﻿public static class Extensions
 {
-    public static string DirectionCodeToString(this DirectionCode directionCode)
+    public static string ToString(this DirectionCode directionCode)
     {
         return directionCode switch
         {
@@ -11,4 +11,7 @@
             _ => throw new System.ArgumentOutOfRangeException(nameof(directionCode), directionCode, null)
         };
     }
+
+    public static Direction ToDirection(this DirectionCode directionCode) =>
+        new(directionCode);
 }

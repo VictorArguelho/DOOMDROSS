@@ -808,7 +808,7 @@ GameObject:
   - component: {fileID: 606437283}
   - component: {fileID: 606437282}
   m_Layer: 0
-  m_Name: Floor
+  m_Name: FloorManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -826,7 +826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb592867fd09fc4383bcaebb523800d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Floor
-  _roomPrefab: {fileID: 7972474125267882535, guid: 5a7142283cc7d7447bdf42ce62b1927b, type: 3}
 --- !u!4 &606437283
 Transform:
   m_ObjectHideFlags: 0
@@ -1493,6 +1492,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d606b2cd842ad9d44961c71ab3639e53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoStorage
+--- !u!1 &1234812824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234812826}
+  - component: {fileID: 1234812825}
+  m_Layer: 0
+  m_Name: MapManagerTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1234812825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234812824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a674de3b9b3adc408a4b55276c01c41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapManagerTester
+--- !u!4 &1234812826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234812824}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.1579, y: 1.16957, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1278633868
 GameObject:
   m_ObjectHideFlags: 0
@@ -2181,6 +2224,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1601251844}
   m_CullTransparentMesh: 1
+--- !u!1 &1612948997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1612948999}
+  - component: {fileID: 1612948998}
+  m_Layer: 0
+  m_Name: MapManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1612948998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612948997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4c24d3f0857b4a428a46d8f65aa9d28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapManager
+  _floors:
+  - {fileID: 11400000, guid: ed0fdac4b09dc6c45aeb261e5b479345, type: 2}
+  - {fileID: 11400000, guid: f062e4b24fefa254ca073016337aaba7, type: 2}
+  - {fileID: 11400000, guid: 562eed8756503cf489b86fd828e40490, type: 2}
+--- !u!4 &1612948999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612948997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1845821542
 GameObject:
   m_ObjectHideFlags: 0
@@ -2457,8 +2548,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e7abef90615584bb8d3ec916a24bc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _floor: {fileID: 606437282}
-  _floorConfig: {fileID: 11400000, guid: ed0fdac4b09dc6c45aeb261e5b479345, type: 2}
 --- !u!4 &1940297242
 Transform:
   m_ObjectHideFlags: 0
@@ -2891,8 +2980,10 @@ SceneRoots:
   - {fileID: 1350263287}
   - {fileID: 619394802}
   - {fileID: 1845821544}
+  - {fileID: 606437283}
+  - {fileID: 1612948999}
   - {fileID: 1887203716}
   - {fileID: 1940297242}
   - {fileID: 659079407}
-  - {fileID: 606437283}
   - {fileID: 1227436737}
+  - {fileID: 1234812826}

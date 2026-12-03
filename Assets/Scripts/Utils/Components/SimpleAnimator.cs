@@ -13,6 +13,8 @@ public class SimpleAnimator : PausableBehaviour
 
     public bool Loop { get; set; } = false;
 
+    public event Action OnAnimationEnd;
+
     protected override void Awake()
     {
         base.Awake();
@@ -70,6 +72,8 @@ public class SimpleAnimator : PausableBehaviour
             ForcePlay(_currentAnim);
         else
             _currentAnim = default;
+
+        OnAnimationEnd?.Invoke();
     }
 
     private void SetSprite(int sprite) =>
