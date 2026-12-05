@@ -1,5 +1,5 @@
 ﻿public enum AngleCode
 {
-    Degress,
+    Degrees,
     Radians
 }

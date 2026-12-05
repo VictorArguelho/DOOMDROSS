@@ -3,6 +3,7 @@ using UnityEngine;
 
 public abstract class PausableBehaviour : MonoBehaviour
 {
+    public bool IsControledByManager { get; private set; } = false;
     public bool IsPaused { get; private set; }
     public event Action OnPause;
     public event Action OnUnpause;
@@ -22,13 +23,17 @@ public abstract class PausableBehaviour : MonoBehaviour
     }
 
     protected virtual void UnpausedUpdate() { }
-
     protected virtual void PausedUpdate() { }
     protected virtual void OnPaused() { }
     protected virtual void OnUnpaused() { }
 
     public void SetControlledByManager(bool controlled)
     {
+        if (controlled == IsControledByManager)
+            return;
+
+        IsControledByManager = controlled;
+
         if (controlled)
             PauseManager.RegisterPausable(this);
         else

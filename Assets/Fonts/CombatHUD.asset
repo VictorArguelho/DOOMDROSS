@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83dfecb243b4b3c498d8f9dc0f1b555a, type: 3}
+  m_Name: CombatHUD
+  m_EditorClassIdentifier: Assembly-CSharp::WhiteRhythm.Base.FontConfig
+  _font: {fileID: 11400000, guid: 707c7c119251b9d4fac3686c843cce16, type: 2}
+  _lineSize: 3
+  _fontSize: 0.8
+  _letterSpacing: 0.4
+  _lineSpacing: 0.6
+  _alignment: 1
+  _color: {r: 0.73333335, g: 0.44313726, b: 0.972549, a: 0.78431374}

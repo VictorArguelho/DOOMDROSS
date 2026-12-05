@@ -17,16 +17,8 @@ public class WeaponTester : MonoBehaviour
     [SerializeField] private TMP_Dropdown _dropdown;
     [SerializeField] private Button _confirmButton;
 
-    [Header("UI")]
-    [SerializeField] private TMP_Text _ammoText;
-    [SerializeField] private GameObject _reloadBarBackground;
-    [SerializeField] private Image _reloadBarFill;
-
     private WeaponCode _selectedWeapon;
     private WeaponCode[] _weaponCodes;
-
-    private RectTransform _reloadBarFillRect;
-    private float _reloadBarWidth;
 
     private void Awake()
     {
@@ -34,22 +26,12 @@ public class WeaponTester : MonoBehaviour
 
         _dropdown.onValueChanged.AddListener(OnSelectionChanged);
         _confirmButton.onClick.AddListener(ConfirmSelection);
-
-        _reloadBarFillRect = _reloadBarFill.rectTransform;
-        _reloadBarWidth = _reloadBarFillRect.sizeDelta.x;
-
-        SetReloadBar(false);
     }
 
     private void OnDestroy()
     {
         _dropdown.onValueChanged.RemoveListener(OnSelectionChanged);
         _confirmButton.onClick.RemoveListener(ConfirmSelection);
-    }
-
-    private void Update()
-    {
-        UpdateWeaponUI();
     }
 
     private void InitializeDropdown()
@@ -103,63 +85,5 @@ public class WeaponTester : MonoBehaviour
         }
 
         Debug.LogWarning($"WeaponConfig não encontrada: {_selectedWeapon}");
-    }
-
-    private void UpdateWeaponUI()
-    {
-        var weapon = _player.CurrentWeapon;
-
-        if (weapon == null)
-        {
-            _ammoText.text = "--";
-            SetReloadBar(false);
-            return;
-        }
-
-        UpdateAmmoText(weapon);
-        UpdateReloadBar(weapon);
-    }
-
-    private void UpdateAmmoText(Weapon weapon)
-    {
-        if (weapon is Gun gun)
-        {
-            int currentAmmo = weapon.AttacksLeft;
-            int magazineSize = weapon.AttackCapacity;
-
-            int totalAmmo = gun.AmmoStorage != null
-                ? gun.AmmoStorage.GetAmmoAvailable(weapon.ProjectileCode)
-                : 0;
-
-            _ammoText.text = $"{currentAmmo}/{magazineSize}  {totalAmmo}";
-        }
-        else if (weapon is Melee)
-        {
-            float durability = (float)weapon.AttacksLeft / weapon.AttackCapacity;
-            int percentage = Mathf.RoundToInt(durability * 100f);
-
-            _ammoText.text = $"{percentage}%";
-        }
-    }
-
-    private void UpdateReloadBar(Weapon weapon)
-    {
-        bool isReloading = weapon.IsReloading;
-
-        SetReloadBar(isReloading);
-
-        if (!isReloading)
-            return;
-
-        var size = _reloadBarFillRect.sizeDelta;
-        size.x = _reloadBarWidth * weapon.ReloadProgress;
-
-        _reloadBarFillRect.sizeDelta = size;
-    }
-
-    private void SetReloadBar(bool active)
-    {
-        _reloadBarBackground.SetActive(active);
-        _reloadBarFill.gameObject.SetActive(active);
     }
 }

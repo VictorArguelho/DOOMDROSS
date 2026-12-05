@@ -4,9 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Gun
-  - Melee
   - Environment
+  - Weapon
+  - Projectile
   layers:
   - Default
   - TransparentFX

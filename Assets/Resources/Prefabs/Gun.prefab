@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 710081978732305200}
   m_Layer: 0
   m_Name: Gun
-  m_TagString: Gun
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1121736835
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 947869879, guid: b7f518254df42464bb4c47715728414e, type: 3}

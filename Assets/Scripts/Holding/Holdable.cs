@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
+using UnityEngine.AdaptivePerformance;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -10,12 +12,12 @@ public class Holdable : PausableBehaviour
 
     public const float LINEAR_DAMPING = 2f;
     public const float ANGULAR_DAMPING = 3f;
-    public const float TIME_TOBE_PICKED = 0.1f;
+    public const float TIME_TOBE_HOLDED = 0.5f;
 
     protected SpriteRenderer SpriteRenderer { get; private set; }
     protected BoxCollider2D Collider { get; private set; }
     protected Rigidbody2D Rigidbody { get; private set; }
-    protected Cooldown SolidCooldown { get; private set; }
+    protected Cooldown HoldCooldown { get; private set; }
 
     public bool CanBeHeld { get; set; } = true;
     public bool CanBeReleased { get; set; } = true;
@@ -24,6 +26,13 @@ public class Holdable : PausableBehaviour
     public Holder Holder { get; private set; }
     public Direction HoldDirection { get; private set; } = Direction.Zero;
     public bool IsHeld => Holder != null;
+    public bool CanBeHeldByHolder =>
+        CanBeHeld &&
+        !IsHeld &&
+        !HoldCooldown.IsOnCooldown;
+
+    public event Action<Holder, Holdable> OnHold;
+    public event Action<Holder, Holdable> OnRelease;
 
     protected override void Awake()
     {
@@ -36,7 +45,7 @@ public class Holdable : PausableBehaviour
         Rigidbody.linearDamping = LINEAR_DAMPING;
         Rigidbody.angularDamping = ANGULAR_DAMPING;
 
-        SolidCooldown = CreateCooldown(TIME_TOBE_PICKED);
+        HoldCooldown = CreateCooldown(TIME_TOBE_HOLDED);
     }
 
     protected override void OnPaused()
@@ -81,7 +90,7 @@ public class Holdable : PausableBehaviour
         if (!CanBeHeld)
             return false;
 
-        if (SolidCooldown.IsOnCooldown)
+        if (HoldCooldown.IsOnCooldown)
             return false;
 
         Hold(holder);
@@ -118,10 +127,13 @@ public class Holdable : PausableBehaviour
         Rigidbody.angularVelocity = 0f;
 
         Collider.enabled = false;
+
+        OnHold?.Invoke(holder, this);
     }
 
     protected virtual void Release()
     {
+        var holder = Holder;
         Holder = null;
 
         transform.SetParent(null);
@@ -131,11 +143,16 @@ public class Holdable : PausableBehaviour
         if (Config != null)
             releaseForce = Config.ReleaseForce;
 
+        var spinForce = 0f;
+        if (Config != null)
+            spinForce = Config.SpinForce;
+
         Rigidbody.AddForce(HoldDirection * releaseForce, ForceMode2D.Impulse);
-        Rigidbody.angularVelocity = Config.SpinForce;
+        Rigidbody.angularVelocity = spinForce;
 
         Collider.enabled = true;
 
-        SolidCooldown.RestartCooldown();
+        HoldCooldown.RestartCooldown();
+        OnRelease?.Invoke(holder, this);
     }
 }

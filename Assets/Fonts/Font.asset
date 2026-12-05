@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 333f2b8aa379bf1459dd8dc466da546e, type: 3}
+  m_Name: Font
+  m_EditorClassIdentifier: Assembly-CSharp::WhiteRhythm.Base.TextConfig
+  _sprites:
+    _items:
+    - key: 48
+      value: {fileID: 479089549, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 49
+      value: {fileID: -740299253, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 50
+      value: {fileID: 1742574446, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 51
+      value: {fileID: 1802243719, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 52
+      value: {fileID: -1532629194, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 53
+      value: {fileID: -1541165589, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 54
+      value: {fileID: -8034076, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 55
+      value: {fileID: -276256469, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 56
+      value: {fileID: -1001057892, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 57
+      value: {fileID: 407125711, guid: 37f2bffb0a580644e95515275fffff40, type: 3}
+    - key: 47
+      value: {fileID: 6227872214402644952, guid: b741426bf288d734caf5df3a7bd0fd6d, type: 3}
+    - key: 37
+      value: {fileID: 6866389394339702183, guid: b741426bf288d734caf5df3a7bd0fd6d, type: 3}
+    - key: 32
+      value: {fileID: 21300000, guid: 0726bef28c36d6e47929ba29d55d65d2, type: 3}
+    - key: 65
+      value: {fileID: -295097427, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 66
+      value: {fileID: 1353993973, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 67
+      value: {fileID: -1493141064, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 68
+      value: {fileID: 1688117416, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 69
+      value: {fileID: 2021210535, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 70
+      value: {fileID: 88653476, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 71
+      value: {fileID: -1387360898, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 72
+      value: {fileID: -1998100049, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 73
+      value: {fileID: -1626199169, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 74
+      value: {fileID: 1378637643, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 75
+      value: {fileID: 422515173, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 76
+      value: {fileID: 1074993464, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 77
+      value: {fileID: -2027710455, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 78
+      value: {fileID: -726587172, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 79
+      value: {fileID: 1921152541, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 80
+      value: {fileID: -153326468, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 81
+      value: {fileID: -1683005627, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 82
+      value: {fileID: 326633678, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 83
+      value: {fileID: -1819607499, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 84
+      value: {fileID: -1542365919, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 85
+      value: {fileID: -921246119, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 86
+      value: {fileID: 1437480596, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 87
+      value: {fileID: 185369982, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 88
+      value: {fileID: 574811848, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 89
+      value: {fileID: 421764391, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+    - key: 90
+      value: {fileID: 109812471, guid: 6e548e5f2b44e2c41af2cc4658ac0cf8, type: 3}
+  _notFoundSprite: {fileID: -1234317456, guid: 78b4a8942d5b4eb46ab2eed99cc2a1bf, type: 3}

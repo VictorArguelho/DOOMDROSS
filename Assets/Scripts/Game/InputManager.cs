@@ -4,9 +4,12 @@ using UnityEngine;
 public class InputManager : Singleton<InputManager>
 {
     private static Camera _camera;
+
     public event Action OnAttack;
     public event Action OnReload;
+    public event Action OnSwitchWeapon;
     public event Action OnDropWeapon;
+
     public event Action OnTogglePause;
 
     protected override void Awake()
@@ -46,5 +49,8 @@ public class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyDown(KeyCode.R))
             OnReload?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+            OnSwitchWeapon?.Invoke();
     }
 }

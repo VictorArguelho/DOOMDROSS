@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine;
 
 public static class PauseManager
 {
@@ -29,12 +28,18 @@ public static class PauseManager
 
     public static void Pause()
     {
+        if (IsPaused)
+            return;
+
         IsPaused = true;
         OnPause?.Invoke();
     }
 
     public static void Unpause()
     {
+        if (!IsPaused)
+            return;
+
         IsPaused = false;
         OnUnpause?.Invoke();
     }

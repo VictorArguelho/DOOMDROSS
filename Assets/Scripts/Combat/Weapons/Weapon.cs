@@ -21,6 +21,7 @@ public abstract class Weapon : Holdable
     public float ReloadProgress => _reloadCooldown.Progress;
     public abstract Sprite DefaultSprite { get; }
 
+    public WeaponCode WeaponCode => _config.WeaponCode;
     public ProjectileCode ProjectileCode => _config.ProjectileConfig.Code;
     public int AttackCapacity => _config.AttacksCount;
 

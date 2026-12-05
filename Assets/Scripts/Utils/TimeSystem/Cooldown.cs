@@ -65,7 +65,6 @@ public class Cooldown : PausableBehaviour
             return;
 
         _endEventInvoked = true;
-        OnCooldownEnd?.Invoke();
 
         if (Loop)
             RestartCooldown();
@@ -74,6 +73,8 @@ public class Cooldown : PausableBehaviour
             IsRunning = false;
             _timer.StopTimer();
         }
+
+        OnCooldownEnd?.Invoke();
     }
 
     public void StartCooldown()

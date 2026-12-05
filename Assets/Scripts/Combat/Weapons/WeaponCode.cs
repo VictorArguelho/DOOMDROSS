@@ -11,5 +11,6 @@
     Rock,
     Knife,
     Kunai,
-    Shuriken
+    Shuriken,
+    None
 }

@@ -28,11 +28,11 @@ public abstract class Singleton<T> : PausableBehaviour where T : Singleton<T>
         if (_instance == null)
         {
             _instance = (T)this;
-            DontDestroyOnLoad(gameObject);
         }
         else if (_instance != this)
         {
             Destroy(gameObject);
+            return;
         }
 
         base.Awake();

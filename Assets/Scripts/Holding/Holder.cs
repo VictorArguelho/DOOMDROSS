@@ -27,7 +27,7 @@ public class Holder : PausableBehaviour
         if (item == null)
             return false;
 
-        if (!item.CanBeHeld)
+        if (!item.CanBeHeldByHolder)
             return false;
 
         if (HeldItem == item)

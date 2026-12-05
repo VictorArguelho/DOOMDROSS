@@ -20,11 +20,11 @@ public readonly struct Direction
         Degrees = Radians * Mathf.Rad2Deg;
     }
 
-    public Direction(float angle, AngleCode angleCode = AngleCode.Degress)
+    public Direction(float angle, AngleCode angleCode = AngleCode.Degrees)
     {
         switch (angleCode)
         {
-            case AngleCode.Degress:
+            case AngleCode.Degrees:
                 Degrees = angle;
                 Radians = angle * Mathf.Deg2Rad;
                 Vector = new Vector2(Mathf.Cos(Radians), Mathf.Sin(Radians));
