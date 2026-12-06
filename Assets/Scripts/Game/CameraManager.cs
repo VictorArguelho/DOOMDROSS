@@ -11,7 +11,7 @@ public class CameraManager : Singleton<CameraManager>
     private Vector2 _cameraLastPosition;
     private Vector2 _cameraPosition;
 
-    public static event Action OnCameraStopMoving;
+    public static bool IsMoving => Instance._cameraMoveTime.IsOnCooldown;
 
     protected override void Awake()
     {
@@ -23,7 +23,6 @@ public class CameraManager : Singleton<CameraManager>
         _cameraLastPosition = _cameraPosition;
 
         _cameraMoveTime = CreateCooldown(0.2f);
-        _cameraMoveTime.OnCooldownEnd += () => OnCameraStopMoving?.Invoke();
     }
 
     protected override void UnpausedUpdate()

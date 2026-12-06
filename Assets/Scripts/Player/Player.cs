@@ -10,8 +10,9 @@ public class Player : Singleton<Player>
     private Animator _animator;
     private Movement _movement;
 
-    public PlayerCombat Combat { get; private set; }
-    public bool IsAbleToMove { get; set; } = true;
+    public static bool IsAbleToMove { get; set; } = true;
+
+    public static PlayerCombat Combat { get; private set; }
 
     protected override void Awake()
     {
@@ -30,10 +31,10 @@ public class Player : Singleton<Player>
     {
         _movement.Speed = 4f;
 
-        InputManager.Instance.OnDropWeapon += () => Combat.TryReleaseWeapon();
-        InputManager.Instance.OnAttack += () => Combat.TryAttack();
-        InputManager.Instance.OnReload += () => Combat.Reload();
-        InputManager.Instance.OnSwitchWeapon += () => Combat.SwitchWeapons();
+        InputManager.OnDropWeapon += () => Combat.TryReleaseWeapon();
+        InputManager.OnAttack += () => Combat.TryAttack();
+        InputManager.OnReload += () => Combat.Reload();
+        InputManager.OnSwitchWeapon += () => Combat.SwitchWeapons();
 
         Combat.AddAmmo(ProjectileCode.Default, 200);
         Combat.AddAmmo(ProjectileCode.Shotgun, 10);
@@ -44,7 +45,7 @@ public class Player : Singleton<Player>
     protected override void UnpausedUpdate()
     {
         _movement.Direction = IsAbleToMove ? InputManager.GetPlayerMovementInput() : Direction.Zero;
-        Combat.SetHoldDirection(InputManager.GetPlayerToMouseDirection(transform.position));
+        Combat.SetHoldDirection(InputManager.GetPlayerToMouseDirection());
 
         if (_movement.Direction.Vector.x != 0)
             _spriteRenderer.flipX = _movement.Direction.Vector.x < 0;

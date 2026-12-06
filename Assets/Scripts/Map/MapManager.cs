@@ -5,59 +5,58 @@ public class MapManager : Singleton<MapManager>
 {
     [SerializeField] FloorConfig[] _floors;
 
-    private int _currentFloor = 0;
+    public static int CurrentFloor { get; private set; } = 0;
+    public static bool IsDoorsOpen => FloorManager.IsDoorsOpen;
 
-    public bool IsDoorsOpen => FloorManager.Instance.IsDoorsOpen;
-
-    public event Action<int> OnChangeFloor;
-    public event Action<Vector2Int, Direction> OnRoomChange;
-    public event Action<Vector2Int> OnDoorsOpen;
-    public event Action<Vector2Int> OnDoorsClose;
+    public static event Action<int> OnChangeFloor;
+    public static event Action<Vector2Int, Direction> OnRoomChange;
+    public static event Action<Vector2Int> OnDoorsOpen;
+    public static event Action<Vector2Int> OnDoorsClose;
 
     protected override void Awake()
     {
         base.Awake();
 
-        FloorManager.Instance.OnRoomChange += (newPosition, enterDirection) => 
+        FloorManager.OnRoomChange += (newPosition, enterDirection) => 
             OnRoomChange?.Invoke(newPosition, enterDirection);
 
-        FloorManager.Instance.OnDoorsOpen += (roomPosition) => 
+        FloorManager.OnDoorsOpen += (roomPosition) => 
             OnDoorsOpen?.Invoke(roomPosition);
 
-        FloorManager.Instance.OnDoorsClose += (roomPosition) =>
+        FloorManager.OnDoorsClose += (roomPosition) =>
             OnDoorsClose?.Invoke(roomPosition);
     }
 
     private void Start() =>
         GenerateCurrentFloor();
 
-    public void OpenDoors() =>
-        FloorManager.Instance.OpenDoors();
+    public static void OpenDoors() =>
+        FloorManager.OpenDoors();
 
-    public void CloseDoors() =>
-    FloorManager.Instance.CloseDoors();
+    public static void CloseDoors() =>
+        FloorManager.CloseDoors();
 
-    public void NextFloor()
+    public static void NextFloor()
     {
-        if (_currentFloor >= _floors.Length - 1)
+        if (CurrentFloor >= Instance._floors.Length - 1)
             return;
 
-        _currentFloor++;
+        CurrentFloor++;
         GenerateCurrentFloor();
     }
 
-    public void BackFloor()
+    public static void BackFloor()
     {
-        if (_currentFloor <= 0)
+        if (CurrentFloor <= 0)
             return;
 
-        _currentFloor--;
+        CurrentFloor--;
         GenerateCurrentFloor();
     }
 
-    private void GenerateCurrentFloor()
+    private static void GenerateCurrentFloor()
     {
-        FloorManager.Instance.Regenerate(_floors[_currentFloor]);
-        OnChangeFloor?.Invoke(_currentFloor);
+        FloorManager.Regenerate(Instance._floors[CurrentFloor]);
+        OnChangeFloor?.Invoke(CurrentFloor);
     }
 }

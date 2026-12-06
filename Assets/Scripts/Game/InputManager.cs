@@ -5,12 +5,12 @@ public class InputManager : Singleton<InputManager>
 {
     private static Camera _camera;
 
-    public event Action OnAttack;
-    public event Action OnReload;
-    public event Action OnSwitchWeapon;
-    public event Action OnDropWeapon;
+    public static event Action OnAttack;
+    public static event Action OnReload;
+    public static event Action OnSwitchWeapon;
+    public static event Action OnDropWeapon;
 
-    public event Action OnTogglePause;
+    public static event Action OnTogglePause;
 
     protected override void Awake()
     {
@@ -28,8 +28,8 @@ public class InputManager : Singleton<InputManager>
     public static Vector2 GetMousePosition() =>
         _camera.ScreenToWorldPoint(Input.mousePosition);
 
-    public static Direction GetPlayerToMouseDirection(Vector2 playerPosition) =>
-        new(GetMousePosition() - playerPosition);
+    public static Direction GetPlayerToMouseDirection() =>
+        new(GetMousePosition() - (Vector2)Player.Instance.transform.position);
 
     protected override void Update()
     {

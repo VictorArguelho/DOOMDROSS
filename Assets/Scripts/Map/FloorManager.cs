@@ -4,24 +4,28 @@ using UnityEngine;
 
 public class FloorManager : Singleton<FloorManager>
 {
-    private Vector2Int _currentRoom;
+    private Vector2Int _currentRoomPosition;
     private readonly Dictionary<Vector2Int, Room> _rooms = new();
+    private Room CurrentRoom => _rooms[_currentRoomPosition];
 
-    public bool IsDoorsOpen => _rooms[_currentRoom].IsDoorsOpen;
+    public static bool IsDoorsOpen => Instance.CurrentRoom.IsDoorsOpen;
 
-    public event Action<Vector2Int, Direction> OnRoomChange;
-    public event Action<Vector2Int> OnDoorsOpen;
-    public event Action<Vector2Int> OnDoorsClose;
+    public static event Action<Vector2Int, Direction> OnRoomChange;
+    public static event Action<Vector2Int> OnDoorsOpen;
+    public static event Action<Vector2Int> OnDoorsClose;
 
-    public void Regenerate(FloorConfig config)
+    public static void Regenerate(FloorConfig config)
     {
         Clear();
         Generate(config);
     }
 
-    public void Generate(FloorConfig config)
+    public static void Generate(FloorConfig config) =>
+        Instance.LocalGenerate(config);
+
+    private void LocalGenerate(FloorConfig config)
     {
-        _currentRoom = Vector2Int.zero;
+        _currentRoomPosition = Vector2Int.zero;
 
         var layout = GetLayout(config);
 
@@ -36,10 +40,13 @@ public class FloorManager : Singleton<FloorManager>
                 room
             );
 
-        OnRoomChange?.Invoke(_currentRoom, Direction.Zero);
+        OnRoomChange?.Invoke(_currentRoomPosition, Direction.Zero);
     }
 
-    public void Clear()
+    public static void Clear() =>
+        Instance.LocalClear();
+
+    private void LocalClear()
     {
         foreach (var room in GetComponentsInChildren<Room>())
             Destroy(room.gameObject);
@@ -47,11 +54,11 @@ public class FloorManager : Singleton<FloorManager>
         _rooms.Clear();
     }
 
-    public void OpenDoors() =>
-        _rooms[_currentRoom].OpenDoors();
+    public static void OpenDoors() =>
+        Instance.CurrentRoom.OpenDoors();
 
-    public void CloseDoors() =>
-        _rooms[_currentRoom].CloseDoors();
+    public static void CloseDoors() =>
+        Instance.CurrentRoom.CloseDoors();
 
     private Vector2Int[] GetLayout(FloorConfig floorConfig) =>
         Layout.GenerateLayout(
@@ -72,13 +79,13 @@ public class FloorManager : Singleton<FloorManager>
 
     private void Goto(Direction direction)
     {
-        _currentRoom += new Vector2Int(
+        _currentRoomPosition += new Vector2Int(
             (int)direction.Vector.x, 
             (int)direction.Vector.y
         );
 
         OnRoomChange?.Invoke(
-            _currentRoom, 
+            _currentRoomPosition, 
             new(direction * -1f)
         );
     }
