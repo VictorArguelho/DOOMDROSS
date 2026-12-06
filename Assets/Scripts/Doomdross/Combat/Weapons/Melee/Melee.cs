@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Melee : Weapon
 {
-    private MeleeConfig _config;
+    private MeleeConfig _meleeConfig;
 
-    public override Sprite DefaultSprite => _config.Sprite;
+    public override Sprite DefaultSprite => _meleeConfig.Sprite;
 
     protected override void Update()
     {
@@ -20,7 +20,7 @@ public class Melee : Weapon
     {
         base.Initialize(config.WeaponConfig);
 
-        _config = config;
+        _meleeConfig = config;
 
         SpriteRenderer.sprite = DefaultSprite;
     }

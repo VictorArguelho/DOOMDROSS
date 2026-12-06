@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99755b01c44cbb943bacdb51e160b0e0, type: 3}
+  m_Name: HoldKunai
+  m_EditorClassIdentifier: Assembly-CSharp::SFX
+  _code: 9
+  _sounds:
+  - {fileID: 8300000, guid: 06b08fc9fbb88514e943039275fb9c71, type: 3}
+  - {fileID: 8300000, guid: a58d2ab240a69454389dea6d54d0f480, type: 3}
+  - {fileID: 8300000, guid: f5f0527e9e7171549a3590414c948a1f, type: 3}
+  _volume: 1

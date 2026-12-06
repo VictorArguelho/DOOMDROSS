@@ -172,6 +172,8 @@ public class PlayerCombat : MonoBehaviour
 
         weapon.OnRelease += HandleRelease;
 
+        weapon.Target = TeamCode.Enemy;
+
         if (weaponType == WeaponTypeCode.Gun)
         {
             CurrentGunCode = weapon.WeaponCode;
@@ -199,6 +201,8 @@ public class PlayerCombat : MonoBehaviour
             weapon.OnAttack -= HandleAttack;
             weapon.OnReloadStart -= HandleReloadStart;
             weapon.OnReloadEnd -= HandleReloadEnd;
+
+            weapon.Target = TeamCode.None;
 
             if (weapon.TryGetComponent<Gun>(out var gun))
             {

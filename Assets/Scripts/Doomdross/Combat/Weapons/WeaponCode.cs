@@ -12,5 +12,6 @@
     Knife,
     Kunai,
     Shuriken,
+    Chinelo,
     None
 }

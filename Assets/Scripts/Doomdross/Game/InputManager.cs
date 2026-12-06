@@ -5,6 +5,8 @@ public class InputManager : Singleton<InputManager>
 {
     private static Camera _camera;
 
+    public static bool ReadKeys { get; set; } = true;
+
     public static event Action OnAttack;
     public static event Action OnReload;
     public static event Action OnSwitchWeapon;
@@ -20,6 +22,9 @@ public class InputManager : Singleton<InputManager>
 
     public static Direction GetPlayerMovementInput()
     {
+        if (!ReadKeys)
+            return Direction.Zero;
+
         var horizontal = Input.GetAxisRaw("Horizontal");
         var vertical = Input.GetAxisRaw("Vertical");
         return new Direction(new Vector2(horizontal, vertical));
@@ -35,12 +40,18 @@ public class InputManager : Singleton<InputManager>
     {
         base.Update();
 
+        if (!ReadKeys)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Space))
             OnTogglePause?.Invoke();
     }
 
     protected override void UnpausedUpdate()
     {
+        if (!ReadKeys)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Q))
             OnDropWeapon?.Invoke();
 
