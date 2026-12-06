@@ -11,6 +11,7 @@ public class Player : Singleton<Player>
     private Movement _movement;
 
     public PlayerCombat Combat { get; private set; }
+    public bool IsAbleToMove { get; set; } = true;
 
     protected override void Awake()
     {
@@ -42,7 +43,7 @@ public class Player : Singleton<Player>
 
     protected override void UnpausedUpdate()
     {
-        _movement.Direction = InputManager.GetPlayerMovementInput();
+        _movement.Direction = IsAbleToMove ? InputManager.GetPlayerMovementInput() : Direction.Zero;
         Combat.SetHoldDirection(InputManager.GetPlayerToMouseDirection(transform.position));
 
         if (_movement.Direction.Vector.x != 0)
