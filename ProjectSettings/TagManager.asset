@@ -60,6 +60,9 @@ TagManager:
   - name: UI
     uniqueID: 1033172583
     locked: 0
+  - name: Cursor
+    uniqueID: 815930383
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
