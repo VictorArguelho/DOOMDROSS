@@ -17,6 +17,8 @@ public class InputManager : Singleton<InputManager>
     protected override void Awake()
     {
         base.Awake();
+        DontDestroyOnLoad(gameObject);
+
         _camera = Camera.main;
     }
 

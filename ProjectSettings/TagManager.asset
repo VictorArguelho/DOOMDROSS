@@ -8,6 +8,7 @@ TagManager:
   - Weapon
   - Projectile
   - Enemy
+  - Cursor
   layers:
   - Default
   - TransparentFX
@@ -60,11 +61,11 @@ TagManager:
   - name: UI
     uniqueID: 1033172583
     locked: 0
-  - name: Cursor
-    uniqueID: 815930383
-    locked: 0
   - name: Menu
     uniqueID: 3880161479
+    locked: 0
+  - name: Cursor
+    uniqueID: 815930383
     locked: 0
   m_RenderingLayers:
   - Default

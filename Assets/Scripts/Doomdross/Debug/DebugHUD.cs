@@ -1,12 +1,11 @@
 ﻿using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class DebugHUD : MonoBehaviour
 {
     [SerializeField] private GameObject _panel;
     [SerializeField] private TMP_InputField _comandLine;
-    [SerializeField] private Button _sendButton;
+    [SerializeField] private UnityEngine.UI.Button _sendButton;
     [SerializeField] private TextMeshProUGUI _response;
 
     private readonly KeyCode[] KEYS_TO_OPEN_PROMPT =

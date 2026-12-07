@@ -10,7 +10,7 @@ public class TextDrawer : MonoBehaviour
     private string _realText;
 
 #if UNITY_EDITOR
-    private bool _needsRedraw;
+    private bool _needsRedraw = false;
 #endif
 
     public string Text
@@ -26,9 +26,6 @@ public class TextDrawer : MonoBehaviour
             DrawText();
         }
     }
-
-    private void Start() =>
-        Text = _text;
 
 #if UNITY_EDITOR
     private void OnValidate()

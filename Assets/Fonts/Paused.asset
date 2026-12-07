@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83dfecb243b4b3c498d8f9dc0f1b555a, type: 3}
-  m_Name: PausedText
+  m_Name: Paused
   m_EditorClassIdentifier: Assembly-CSharp::WhiteRhythm.Base.FontConfig
   _font: {fileID: 11400000, guid: 707c7c119251b9d4fac3686c843cce16, type: 2}
-  _lineSize: 18.5
-  _fontSize: 2.17
+  _lineSize: 16.6
+  _fontSize: 0.71
   _letterSpacing: 0.92
   _lineSpacing: 0.6
   _alignment: 1

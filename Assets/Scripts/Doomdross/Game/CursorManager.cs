@@ -1,25 +1,29 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(SimpleAnimator))]
-public class CursorManager : MonoBehaviour
+public class CursorManager : Singleton<CursorManager>
 {
     private SimpleAnimator _animator;
 
     [SerializeField] private float _spinSpeed = 0.1f;
     [SerializeField] private Animation _animation;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
+
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Confined;
 
         _animator = GetComponent<SimpleAnimator>();
     } 
 
-    private void Update()
+    protected override void Update()
     {
+        base.Update();
 
-        if (Input.GetMouseButton(0))
+        if (Input.GetMouseButtonDown(0))
             _animator.Play(_animation);
 
         transform.SetPositionAndRotation(
