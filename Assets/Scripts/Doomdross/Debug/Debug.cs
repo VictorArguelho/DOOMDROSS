@@ -8,9 +8,12 @@ public class Debug : Singleton<Debug>
 
     private static readonly string[] COMMANDS =
     {
-        "spawn",
+        "spawnweapon",
+        "addammo",
+
         "opendoors",
-        "addammo"
+        "nextfloor",
+        "backfloor"
     };
 
     public static string Execute(string command)
@@ -35,18 +38,22 @@ public class Debug : Singleton<Debug>
 
         switch (command)
         {
-            case "spawn":
-                return ExecuteSpawn(args, out response);
-            case "opendoors":
-                return ExecuteOpenDoors(args, out response);
+            case "spawnweapon":
+                return ExecuteSpawnWeapon(args, out response);
             case "addammo":
                 return ExecuteAddAmmo(args, out response);
+            case "opendoors":
+                return ExecuteOpenDoors(args, out response);
+            case "nextfloor":
+                return ExecuteNextFloor(args, out response);
+            case "backfloor":
+                return ExecuteBackFloor(args, out response);
         }
 
         return false;
     }
 
-    private static bool ExecuteSpawn(string[] args, out string response)
+    private static bool ExecuteSpawnWeapon(string[] args, out string response)
     {
         response = "";
 
@@ -113,18 +120,6 @@ public class Debug : Singleton<Debug>
         return true;
     }
 
-    private static bool ExecuteOpenDoors(string[] args, out string response)
-    {
-        response = "";
-
-        if (args.Length != 1)
-            return false;
-
-        MapManager.OpenDoors();
-        response = "As portas da sala atual foram abertas.";
-        return true;
-    }
-
     private static bool ExecuteAddAmmo(string[] args, out string response)
     {
         response = "";
@@ -157,6 +152,60 @@ public class Debug : Singleton<Debug>
         Player.Combat.AddAmmo(projectileCode, amount);
 
         response = $"{amount} unidades de munição do tipo {projectileCode} adicionadas.";
+        return true;
+    }
+
+    private static bool ExecuteOpenDoors(string[] args, out string response)
+    {
+        response = "";
+
+        if (args.Length != 1)
+            return false;
+
+        MapManager.OpenDoors();
+        response = "As portas da sala atual foram abertas.";
+        return true;
+    }
+
+    private static bool ExecuteNextFloor(string[] args, out string response)
+    {
+        response = "";
+
+        if (args.Length != 1)
+            return false;
+
+        int currentFloor = MapManager.CurrentFloor;
+
+        MapManager.NextFloor();
+
+        if (MapManager.CurrentFloor == currentFloor)
+        {
+            response = "Você já está no último andar.";
+            return true;
+        }
+
+        response = $"Avançou para o andar {MapManager.CurrentFloor + 1}.";
+        return true;
+    }
+
+    private static bool ExecuteBackFloor(string[] args, out string response)
+    {
+        response = "";
+
+        if (args.Length != 1)
+            return false;
+
+        int currentFloor = MapManager.CurrentFloor;
+
+        MapManager.BackFloor();
+
+        if (MapManager.CurrentFloor == currentFloor)
+        {
+            response = "Você já está no primeiro andar.";
+            return true;
+        }
+
+        response = $"Retornou para o andar {MapManager.CurrentFloor + 1}.";
         return true;
     }
 }

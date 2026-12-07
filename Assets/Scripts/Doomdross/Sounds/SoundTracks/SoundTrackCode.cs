@@ -8,5 +8,6 @@
     SecondBoss,
     ThirdBoss,
 
-    Shop
+    Shop,
+    Menu,
 }

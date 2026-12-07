@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Floor3
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfig
   _roomConfig: {fileID: 11400000, guid: f4eab7be35a1a304abb7a5494e64a9c8, type: 2}
-  _minRoomCount: 20
-  _maxRoomCount: 30
+  _minRoomCount: 15
+  _maxRoomCount: 20
