@@ -9,11 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6845f7b9d9f49ed4cb6022cea7a6f45b, type: 3}
-  m_Name: GunTest
-  m_EditorClassIdentifier: Assembly-CSharp::HoldableConfig
-  _holdDistance: 1
-  _hitboxSize: {x: 0.6, y: 0.5}
-  _size: 1
-  _releaseForce: 6
-  _spinForce: 1000
+  m_Script: {fileID: 11500000, guid: 513d3e8413d7b7543aef2349bbb25243, type: 3}
+  m_Name: FloatingMotion Shadows
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingMotionConfig
+  _rotationRange: {x: 180, y: 90}
+  _force: 0.5
+  _duration: 2
+  _returnDuration: 2
