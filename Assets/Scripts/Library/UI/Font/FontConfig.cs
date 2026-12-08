@@ -14,6 +14,13 @@ public class FontConfig : ScriptableObject
     {
         if (Sprites.ContainsKey(letter))
             return Sprites[letter];
+
         return _notFoundSprite;
     }
+
+    public void ClearSprites() =>
+        _sprites.Clear();
+
+    public void AddSprite(char character, Sprite sprite) =>
+        _sprites.Add(character, sprite);
 }
