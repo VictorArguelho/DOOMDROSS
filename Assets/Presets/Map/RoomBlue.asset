@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b358b6608b3f34448c483a007d0d8d7, type: 3}
   m_Name: RoomBlue
   m_EditorClassIdentifier: Assembly-CSharp::RoomConfig
-  _wallSprite: {fileID: 1220308945, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
+  _wallSprites:
+  - {fileID: 1220308945, guid: bd784dc0a090a314b920a560c3088cf7, type: 3}
   _doorOpenAnimation:
     _frames:
     - {fileID: -1613743242, guid: bfe77fa9b82c7564499e96da4dc579c5, type: 3}

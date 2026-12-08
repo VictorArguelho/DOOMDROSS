@@ -195,8 +195,8 @@ TextureImporter:
       name: tileset_purple_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 16
+        x: 48
+        y: 32
         width: 16
         height: 16
       alignment: 1
@@ -217,7 +217,7 @@ TextureImporter:
       name: tileset_purple_4
       rect:
         serializedVersion: 2
-        x: 16
+        x: 0
         y: 16
         width: 16
         height: 16
@@ -239,7 +239,7 @@ TextureImporter:
       name: tileset_purple_5
       rect:
         serializedVersion: 2
-        x: 32
+        x: 16
         y: 16
         width: 16
         height: 16
@@ -261,8 +261,8 @@ TextureImporter:
       name: tileset_purple_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 32
+        y: 16
         width: 16
         height: 16
       alignment: 1
@@ -283,8 +283,8 @@ TextureImporter:
       name: tileset_purple_7
       rect:
         serializedVersion: 2
-        x: 16
-        y: 0
+        x: 48
+        y: 16
         width: 16
         height: 16
       alignment: 1
@@ -297,6 +297,94 @@ TextureImporter:
       bones: []
       spriteID: d70630fdddb36a740951dac37876c26b
       internalID: -429162285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset_purple_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee2941bb81a68e409e6483b156524ad
+      internalID: 2051933070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset_purple_9
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a58cd1ef42e6a3429b8e6618a21901a
+      internalID: 1571435163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset_purple_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd91d4641e98dd4792a829cbbec0d72
+      internalID: -1651130161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset_purple_11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec241ce43a97c64e8b11e1414fe59a6
+      internalID: 617924099
       vertices: []
       indices: 
       edges: []
@@ -319,12 +407,16 @@ TextureImporter:
     nameFileIdTable:
       tileset_purple_0: -2204733225949862877
       tileset_purple_1: -1748265742
+      tileset_purple_10: -1651130161
+      tileset_purple_11: 617924099
       tileset_purple_2: -2056460114
       tileset_purple_3: -224943893
       tileset_purple_4: 1839726745
       tileset_purple_5: 2045621214
       tileset_purple_6: 1568701795
       tileset_purple_7: -429162285
+      tileset_purple_8: 2051933070
+      tileset_purple_9: 1571435163
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

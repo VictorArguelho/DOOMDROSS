@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Room : MonoBehaviour
 {
+    private static GameObject _wallPrefab;
+    private static GameObject WallPrefab => _wallPrefab ??= Resources.Load<GameObject>("Prefabs/Wall");
+
     private Door[] _doors;
 
     public bool IsDoorsOpen { get; private set; }
@@ -14,7 +18,7 @@ public class Room : MonoBehaviour
 
     public void Initialize(RoomConfig config, DirectionCode[] doors)
     {
-        SetWallsSprite(config.WallSprite);
+        CreateWalls(config.WallSprites);
         ConfigDoors(config.DoorOpenAnimation, doors);
         CreateGround(config.GroundSprites);
     }
@@ -22,7 +26,7 @@ public class Room : MonoBehaviour
     public void OpenDoors()
     {
         if (IsDoorsOpen)
-            return; 
+            return;
 
         foreach (var door in _doors)
             door.Open();
@@ -43,13 +47,32 @@ public class Room : MonoBehaviour
         OnDoorsClose?.Invoke();
     }
 
-    private void SetWallsSprite(Sprite sprite)
+    private void CreateWalls(Sprite[] sprites)
     {
-        foreach (var sr in GetComponentsInChildren<SpriteRenderer>())
+        var walls = new GameObject("Walls").transform;
+        walls.SetParent(transform);
+
+        for (int y = -4; y <= 5; y++)
         {
-            if (sr.transform.name == "Wall")
-                sr.sprite = sprite;
+            CreateWall(walls, sprites, -9, y);
+            CreateWall(walls, sprites, 8, y);
         }
+
+        for (int x = -8; x < 8; x++)
+        {
+            CreateWall(walls, sprites, x, -4);
+            CreateWall(walls, sprites, x, 5);
+        }
+    }
+
+    private void CreateWall(Transform parent, Sprite[] sprites, int x, int y)
+    {
+        var wall = Instantiate(WallPrefab, parent);
+        wall.name = $"Wall_{x}_{y}";
+        wall.transform.localPosition = transform.position + new Vector3(x, y, 0);
+
+        var sr = wall.GetComponent<SpriteRenderer>();
+        sr.sprite = sprites[UnityEngine.Random.Range(0, sprites.Length)];
     }
 
     private void ConfigDoors(Animation openAnimation, DirectionCode[] positions)
@@ -74,14 +97,14 @@ public class Room : MonoBehaviour
             else
                 door.gameObject.SetActive(false);
         }
-        _doors = visibleDoors.ToArray();
 
+        _doors = visibleDoors.ToArray();
         IsDoorsOpen = false;
     }
 
     private void CreateGround(Sprite[] sprites)
     {
-        var ground = new GameObject($"Ground").transform;
+        var ground = new GameObject("Ground").transform;
         ground.SetParent(transform);
 
         for (int x = -8; x < 8; x++)
@@ -91,8 +114,11 @@ public class Room : MonoBehaviour
                 var tile = new GameObject($"Ground_{x}_{y}");
                 tile.transform.SetParent(ground);
                 tile.transform.localPosition = transform.position + new Vector3(x, y, 0);
+
                 var sr = tile.AddComponent<SpriteRenderer>();
                 sr.sprite = sprites[UnityEngine.Random.Range(0, sprites.Length)];
+                sr.sortingLayerName = "Room";
+                sr.sortingOrder = -1;
             }
         }
     }
