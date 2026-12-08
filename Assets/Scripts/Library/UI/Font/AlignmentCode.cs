@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Assets.Scripts.Utils.Font
+﻿public enum AlignmentCode
 {
-    internal class AllingCode
-    {
-    }
+    Left,
+    Center,
+    Right
 }

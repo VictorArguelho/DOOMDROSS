@@ -1,51 +1,186 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class TextDrawer : MonoBehaviour
 {
-    [Header("Config")]
-    [SerializeField] bool _everRedraw;
-    [SerializeField] string _text;
-    [SerializeField] TextConfig _config;
+    [SerializeField] private SortingLayerField _sortingLayer;
+    [SerializeField] private int _orderInLayer;
+    [SerializeField] private Vector2 _textBox;
 
-    private string _realText;
+    [SerializeField, TextArea] private string _text;
+    [SerializeField] private FontConfig _font;
+    [SerializeField] private Color _color;
+    [SerializeField, Min(0f)] private float _fontSize;
 
-#if UNITY_EDITOR
-    private bool _needsRedraw = false;
-#endif
+    [SerializeField] private AlignmentCode _alignment;
+    [SerializeField] private float _letterSpacing;
+    [SerializeField] private float _lineSpacing;
 
-    public string Text
+    public SortingLayerField SortingLayer
     {
-        get => _realText;
-
+        get => _sortingLayer;
         set
         {
-            if (_realText == value)
-                return;
+            if (_sortingLayer == value) return;
 
-            _realText = value;
-            DrawText();
+            _sortingLayer = value;
+            Draw();
         }
     }
 
-#if UNITY_EDITOR
+    public int OrderInLayer
+    {
+        get => _orderInLayer;
+        set
+        {
+            if (_orderInLayer == value) return;
+
+            _orderInLayer = value;
+            Draw();
+        }
+    }
+
+    public Vector2 TextBox
+    {
+        get => _textBox;
+        set
+        {
+            if (_textBox == value) return;
+
+            _textBox = value;
+            Draw();
+        }
+    }
+
+    public string Text
+    {
+        get => _text;
+        set
+        {
+            if (_text == value) return;
+
+            _text = value;
+            Draw();
+        }
+    }
+
+    public FontConfig Font
+    {
+        get => _font;
+        set
+        {
+            if (_font == value) return;
+
+            _font = value;
+            Draw();
+        }
+    }
+
+    public Color Color
+    {
+        get => _color;
+        set
+        {
+            if (_color == value) return;
+
+            _color = value;
+            Draw();
+        }
+    }
+
+    public float FontSize
+    {
+        get => _fontSize / 100f;
+        set
+        {
+            value = Mathf.Max(0f, value);
+            if (_fontSize == value) return;
+
+            _fontSize = value;
+            Draw();
+        }
+    }
+
+    public AlignmentCode Alignment
+    {
+        get => _alignment;
+        set
+        {
+            if (_alignment == value) return;
+
+            _alignment = value;
+            Draw();
+        }
+    }
+
+    public float LetterSpacing
+    {
+        get => _letterSpacing * FontSize / 10f;
+        set
+        {
+            value = Mathf.Max(0f, value);
+            if (_letterSpacing == value) return;
+
+            _letterSpacing = value;
+            Draw();
+        }
+    }
+
+    public float LineSpacing
+    {
+        get => _lineSpacing * FontSize / 10f;
+        set
+        {
+            value = Mathf.Max(0f, value);
+            if (_lineSpacing == value) return;
+
+            _lineSpacing = value;
+            Draw();
+        }
+    }
+
+    private float LetterAdvance => FontSize + LetterSpacing;
+    private float LineAdvance => FontSize + LineSpacing;
+
+    private float HalfLetterSize => FontSize / 2f;
+    private int LettersPerRow =>
+    LetterAdvance > 0f
+        ? Mathf.Max(1, Mathf.FloorToInt(
+            (TextBox.x + LetterSpacing) / LetterAdvance
+        ))
+        : 1;
+
+
     private void OnValidate()
     {
-        _realText = _text;
-        _needsRedraw = true;
+#if UNITY_EDITOR
+        EditorApplication.delayCall += DelayedDraw;
+#endif
     }
 
-    private void Update()
+#if UNITY_EDITOR
+    private void DelayedDraw()
     {
-        if (_everRedraw)
-            DrawText();
+        if (this == null) return;
 
-        if (!_needsRedraw)
-            return;
-
-        _needsRedraw = false;
-        DrawText();
+        Draw();
     }
 #endif
+
+    private void Draw()
+    {
+        Clear();
+
+        var rows = GetRows();
+
+        for (int i = 0; i < rows.Length; i++)
+            DrawRow(rows[i], i);
+    }
 
     private void Clear()
     {
@@ -53,108 +188,111 @@ public class TextDrawer : MonoBehaviour
             DestroyImmediate(transform.GetChild(i).gameObject);
     }
 
-    [ContextMenu("DrawText")]
-    public void DrawText()
+    private void DrawRow(string text, int index)
     {
-        var currentScale = transform.localScale;
-        transform.localScale = Vector2.one;
-        Clear();
-        for (int i = 0; i < Text.Length; i++)
-            DrawLetter(Text[i], i);
-        transform.localScale = currentScale;
+        if (text.Length == 0)
+            return;
+
+        var row = SpawnRow(text, index);
+
+        for (int i = 0; i < text.Length; i++)
+            SpawnLetter(text[i], i, row);
+
+        row.localScale = Vector2.one;
     }
 
-    private void DrawLetter(char c, int i)
+    private Transform SpawnRow(string text, int index)
     {
-        var letter = ConfigLetter(c);
-        letter.position =
-            (Vector2)transform.position
-            + GetLetterSpawnPosition(i, _config.Alignment);
-    }
+        var row = new GameObject($"Line_{index}").transform;
+        row.SetParent(transform, false);
 
-    private Transform ConfigLetter(char c)
-    {
-        var letter = SpawnLetter();
+        var letterWidth = text.Length * FontSize;
+        var spacingWidth = Mathf.Max(0, text.Length - 1) * LetterSpacing;
+        var textWidth = letterWidth + spacingWidth;
+        var blankSpace = TextBox.x - textWidth;
 
-        letter.transform.SetParent(transform);
-        letter.transform.localScale = Vector3.one * _config.FontSize;
+        var positionX = -TextBox.x / 2f;
 
-        letter.sprite = _config.Font.GetSprite(c);
-        letter.color = _config.Color;
-        letter.sortingLayerName = "UI";
+        if (Alignment == AlignmentCode.Center)
+            positionX += blankSpace / 2f;
 
-        return letter.transform;
-    }
+        if (Alignment == AlignmentCode.Right)
+            positionX += blankSpace;
 
-    private SpriteRenderer SpawnLetter() =>
-        new GameObject("Letter").AddComponent<SpriteRenderer>();
+        var lineOffset = LineAdvance * index;
+        var verticalOrigin = TextBox.y / 2;
 
-    private Vector2 GetLetterSpawnPosition(int index, AlignmentCode alignment) =>
-        new(
-            GetLetterColumn(index, alignment) * _config.LetterSpacing,
-            -GetLetterRow(index) * _config.LineSpacing
+        var positionY = verticalOrigin - lineOffset + HalfLetterSize;
+
+        row.localPosition = new(
+            positionX,
+            positionY,
+            0f
         );
 
-    private float GetLetterColumn(int index, AlignmentCode alignment) =>
-        alignment switch
+        return row;
+    }
+
+    private void SpawnLetter(char chr, int index, Transform row)
+    {
+        var letter = new GameObject($"Letter_{chr}").transform;
+        letter.SetParent(row, false);
+
+        letter.localPosition = new(
+            HalfLetterSize + LetterAdvance * index,
+            0f,
+            0f
+        );
+
+        ConfigLetter(letter, chr);
+    }
+
+    private void ConfigLetter(Transform letter, char chr)
+    {
+        letter.localScale = Vector2.one * FontSize;
+
+        var renderer = letter.gameObject.AddComponent<SpriteRenderer>();
+
+        renderer.sprite = _font.GetSprite(chr);
+        renderer.color = Color;
+        renderer.sortingLayerID = SortingLayer;
+        renderer.sortingOrder = OrderInLayer;
+    }
+
+    private string[] GetRows()
+    {
+        List<string> rows = new();
+
+        foreach (var line in GetTextLines())
         {
-            AlignmentCode.Left => GetLetterColunmLeftAlignment(index),
-            AlignmentCode.Right => GetLetterColumnRightAlignment(index),
-            AlignmentCode.Center => GetLetterColumnCenterAlignment(index),
-            _ => 0f
-        };
+            if (string.IsNullOrEmpty(line))
+            {
+                rows.Add(string.Empty);
+                continue;
+            }
 
-    private float GetLetterColunmLeftAlignment(int index) =>
-        GetLetterColumn(index) - _config.LettersPerLine / 2;
+            foreach (var row in SplitText(line, LettersPerRow))
+                rows.Add(row);
+        }
 
-
-    private float GetLetterColumnRightAlignment(int index)
-    {
-        int columnInRow = GetLetterColumn(index);
-        int lettersInRow = GetLettersInRow(GetLetterRow(index));
-
-        int maxColumnIndex = _config.LettersPerLine - 1;
-        int lastUsedColumnIndex = lettersInRow - 1;
-
-        int rightAlignedColumn =
-            maxColumnIndex - (lastUsedColumnIndex - columnInRow);
-
-        return rightAlignedColumn - _config.LettersPerLine / 2f;
+        return rows.ToArray();
     }
+    private string[] GetTextLines() =>
+        Text.Replace("\r\n", "\n").Split('\n');
 
-    private float GetLetterColumnCenterAlignment(int index)
+    private string[] SplitText(string text, int chunkSize)
     {
-        var column = GetLetterColumn(index);
-        var rowLettersCount = GetLettersInRow(GetLetterRow(index));
-        return GetCenteredPosition(column, rowLettersCount, 1);
-    }
+        if (chunkSize <= 0)
+            throw new ArgumentOutOfRangeException(nameof(chunkSize));
 
-    private int GetLetterColumn(int index) =>
-        index % _config.LettersPerLine;
+        List<string> chunks = new();
 
-    private int GetLetterRow(int index) =>
-        index / _config.LettersPerLine;
+        for (int i = 0; i < text.Length; i += chunkSize)
+        {
+            int length = Mathf.Min(chunkSize, text.Length - i);
+            chunks.Add(text.Substring(i, length));
+        }
 
-    private int GetLettersInRow(int row)
-    {
-        int totalLetters = Text.Length;
-
-        int start = row * _config.LettersPerLine;
-        int remaining = totalLetters - start;
-
-        return Mathf.Min(remaining, _config.LettersPerLine);
-    }
-
-    private float GetCenteredPosition(int elementIndex, int elementCount, float spacing)
-    {
-        if (elementCount <= 0)
-            return 0f;
-
-        elementIndex = Mathf.Clamp(elementIndex, 0, elementCount - 1);
-
-        var totalWidth = (elementCount - 1) * spacing;
-        float start = -totalWidth / 2;
-
-        return start + elementIndex * spacing;
+        return chunks.ToArray();
     }
 }
