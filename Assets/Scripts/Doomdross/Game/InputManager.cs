@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class InputManager : Singleton<InputManager>
 {
-    private static Camera _camera;
+    private static Camera Camera => Camera.main;
 
     public static bool ReadKeys { get; set; } = true;
 
@@ -18,8 +18,6 @@ public class InputManager : Singleton<InputManager>
     {
         base.Awake();
         DontDestroyOnLoad(gameObject);
-
-        _camera = Camera.main;
     }
 
     public static Direction GetPlayerMovementInput()
@@ -33,7 +31,7 @@ public class InputManager : Singleton<InputManager>
     }
 
     public static Vector2 GetMousePosition() =>
-        _camera.ScreenToWorldPoint(Input.mousePosition);
+        Camera.ScreenToWorldPoint(Input.mousePosition);
 
     public static Direction GetPlayerToMouseDirection() =>
         new(GetMousePosition() - (Vector2)Player.Instance.transform.position);

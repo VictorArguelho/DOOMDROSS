@@ -49,5 +49,7 @@
 
     DoorsOpen,
 
-    ShotMinigun
+    ShotMinigun,
+
+    AirWoosh
 }

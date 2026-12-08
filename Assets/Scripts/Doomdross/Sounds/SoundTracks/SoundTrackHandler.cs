@@ -2,7 +2,20 @@
 
 public class SoundTrackHandler : MonoBehaviour
 {
-    private void Start()
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+
+        GlobalManager.OnLoadMenu += HandleLoadMenu;
+        GlobalManager.OnLoadGame += HandleLoadGame;
+    }
+
+    private void HandleLoadMenu()
+    {
+        SoundTrackManager.PlaySoundTrack(SoundTrackCode.Menu);
+    }
+
+    private void HandleLoadGame()
     {
         SoundTrackManager.PlaySoundTrack(SoundTrackCode.FirstFloor);
         MapManager.OnChangeFloor += HandleFloorChange;

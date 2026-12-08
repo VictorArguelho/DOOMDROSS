@@ -11,7 +11,6 @@ public class CursorManager : Singleton<CursorManager>
     protected override void Awake()
     {
         base.Awake();
-        DontDestroyOnLoad(gameObject);
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Confined;

@@ -2,7 +2,21 @@
 
 public class SFXHandler : MonoBehaviour
 {
-    private void Start()
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+
+        GlobalManager.OnLoadMenu += HandleLoadMenu;
+        GlobalManager.OnLoadGame += HandleLoadGame;
+    }
+
+    private void HandleLoadMenu()
+    {
+        MenuManager.OnPlayButtonPressed += () => SFXManager.PlaySFX(SFXCode.ShotSniper);
+        MenuManager.OnCameraStartMoving += () => SFXManager.PlaySFX(SFXCode.AirWoosh);
+    }
+
+    private void HandleLoadGame()
     {
         Player.Combat.OnHoldGun += HandleHoldWeapon;
         Player.Combat.OnHoldMelee += HandleHoldWeapon;
@@ -14,7 +28,7 @@ public class SFXHandler : MonoBehaviour
 
         Player.Combat.OnAttack += HandleAttack;
 
-        Player.Combat.OnSwitchWeapons += (code) => 
+        Player.Combat.OnSwitchWeapons += (code) =>
             SFXManager.PlaySFX(SFXCode.SwitchWeapon);
 
         MapManager.OnDoorsOpen += HandleDoors;

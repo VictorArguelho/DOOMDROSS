@@ -166,7 +166,11 @@ public class TextDrawer : MonoBehaviour
 #if UNITY_EDITOR
     private void DelayedDraw()
     {
-        if (this == null) return;
+        if (this == null || !enabled)
+            return;
+
+        if (_font == null)
+            return;
 
         Draw();
     }
