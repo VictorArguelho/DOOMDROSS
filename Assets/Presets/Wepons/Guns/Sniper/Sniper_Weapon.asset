@@ -18,8 +18,8 @@ MonoBehaviour:
   _weaponCode: 5
   _damage: 75
   _fireRate: 1
-  _recoil: 2
-  _knockback: 5
+  _recoil: 4
+  _knockback: 4
   _projectileSpeed: 40
   _attacksCount: 5
   _reloadCooldown: 3

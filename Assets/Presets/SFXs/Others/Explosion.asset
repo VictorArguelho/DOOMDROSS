@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99755b01c44cbb943bacdb51e160b0e0, type: 3}
   m_Name: Explosion
   m_EditorClassIdentifier: Assembly-CSharp::SFX
-  _code: 0
-  _sounds: []
-  _volume: 0
+  _code: 40
+  _sounds:
+  - {fileID: 8300000, guid: 7800ec4984c0f324dbf6ab06b20c11ba, type: 3}
+  _volume: 0.6

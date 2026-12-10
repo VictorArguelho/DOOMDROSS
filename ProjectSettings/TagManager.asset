@@ -55,8 +55,14 @@ TagManager:
   - name: Projectile
     uniqueID: 3829242609
     locked: 0
+  - name: Enemies
+    uniqueID: 652187367
+    locked: 0
   - name: Weapon
     uniqueID: 1121736835
+    locked: 0
+  - name: Explosion
+    uniqueID: 1752198263
     locked: 0
   - name: UI
     uniqueID: 1033172583

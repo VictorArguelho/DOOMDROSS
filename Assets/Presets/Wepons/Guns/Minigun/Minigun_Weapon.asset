@@ -19,7 +19,7 @@ MonoBehaviour:
   _damage: 8
   _fireRate: 15
   _recoil: 0.4
-  _knockback: 5
+  _knockback: 0.4
   _projectileSpeed: 35
   _attacksCount: 100
   _reloadCooldown: 5

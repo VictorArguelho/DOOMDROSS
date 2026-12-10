@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b4864b14ae55784d813d72b6bb4c0a8, type: 3}
   m_Name: Chinelo_Weapon
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
-  _holdableConfig: {fileID: 11400000, guid: 3ca03fcf879e25a4794f0ebd4042eb00, type: 2}
-  _projectileConfig: {fileID: 11400000, guid: a7b816c2d2ad4f44a9a9ff0b7afe5755, type: 2}
+  _holdableConfig: {fileID: 11400000, guid: 565092bd0d5d09742b9b2baf748563bf, type: 2}
+  _projectileConfig: {fileID: 11400000, guid: f18bc1578a584214e84c34219facc9da, type: 2}
   _weaponTypeCode: 0
-  _weaponCode: 8
+  _weaponCode: 12
   _damage: 50
   _fireRate: 1
-  _recoil: 0.6
-  _knockback: 5
+  _recoil: 2.5
+  _knockback: 2.5
   _projectileSpeed: 15
   _attacksCount: 5
   _reloadCooldown: 30

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoldableConfig
   _holdDistance: 0.8
   _hitboxSize: {x: 0.8, y: 0.7}
-  _size: 0.75
+  _size: 0.5
   _releaseForce: 6
   _spinForce: 1000
