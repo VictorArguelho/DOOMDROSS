@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
   m_Name: Rock
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileConfig
-  _code: 5
-  _effects: 00000000
-  _sprite: {fileID: 2115267796186251350, guid: 6b99671acaef161488788f3f6f4a3642, type: 3}
-  _size: 0.75
-  _hitbox: {x: 0.8, y: 0.7}
+  _config:
+    _code: 5
+    _sprite: {fileID: 2115267796186251350, guid: 6b99671acaef161488788f3f6f4a3642, type: 3}
+    _size: 0.75
+    _hitbox: {x: 0.5548115, y: 0.4649725}
+    _knockBack: 3
+    _effects:
+    - _projectileEffects: 01000000
+      _defenseEffects: []

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class Weapon : Holdable
@@ -9,7 +8,7 @@ public abstract class Weapon : Holdable
     private Cooldown _reloadCooldown;
 
     public TeamCode Target { get; set; }
-    public List<Modifiers> Modifiers { get; } = new();
+    public Modifiers[] Modifiers { get; set; }
 
     public int AttacksLeft { get; private set; }
     public bool IsAbleToAttack =>
@@ -22,10 +21,10 @@ public abstract class Weapon : Holdable
     public abstract Sprite DefaultSprite { get; }
 
     public WeaponCode WeaponCode => _config.WeaponCode;
-    public ProjectileCode ProjectileCode => _config.ProjectileConfig.Code;
+    public ProjectileCode ProjectileCode => _config.ProjectileConfig.Config.Code;
     public int AttackCapacity => _config.AttacksCount;
 
-    public event Action<float, Direction> OnRecoil;
+    public event Action<Direction, float> OnRecoil;
     public event Action<WeaponCode> OnAttack;
 
     public event Action<WeaponCode> OnReloadStart;
@@ -81,7 +80,7 @@ public abstract class Weapon : Holdable
     {
         AttacksLeft--;
         _attackCooldown.RestartCooldown();
-        OnRecoil?.Invoke(_config.Recoil, new(HoldDirection.Degrees + 180f));
+        OnRecoil?.Invoke(new(HoldDirection.Degrees + 180f), _config.Recoil);
         OnAttack?.Invoke(_config.WeaponCode);
         SpawnProjectile();
     }
@@ -113,13 +112,21 @@ public abstract class Weapon : Holdable
     protected abstract int GetReloadAmount(int missingAttacks);
 
     private void SpawnProjectile() =>
-        ProjectilesSpawner.SpawnProjectile(
-            _config.ProjectileConfig,
-            Modifiers.ToArray(),
+        ProjectileSpawner.SpawnProjectile(
+            GetProjectileData(),
             transform.position,
+            Modifiers
+        );
+
+    private ProjectileData GetProjectileData() =>
+        new(
+            _config.ProjectileConfig.Config,
+            Target,
+
             HoldDirection,
             _config.ProjectileSpeed,
-            Target,
-            _config.Damage
+            _config.Damage,
+
+            null
         );
 }

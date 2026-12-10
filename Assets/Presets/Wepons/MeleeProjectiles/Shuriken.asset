@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
   m_Name: Shuriken
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileConfig
-  _code: 4
-  _effects: 03000000
-  _sprite: {fileID: -4345462867533152315, guid: 3692562682e80024f940188a65967024, type: 3}
-  _size: 0.6
-  _hitbox: {x: 1, y: 1}
+  _config:
+    _code: 4
+    _sprite: {fileID: -4345462867533152315, guid: 3692562682e80024f940188a65967024, type: 3}
+    _size: 0.6
+    _hitbox: {x: 0.6929245, y: 0.6956247}
+    _knockBack: 2
+    _effects:
+    - _projectileEffects: 03000000
+      _defenseEffects: []

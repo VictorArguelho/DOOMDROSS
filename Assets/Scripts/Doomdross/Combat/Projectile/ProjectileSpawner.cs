@@ -1,49 +1,44 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Linq;
+using UnityEngine;
 
-public static class ProjectilesSpawner
+public static class ProjectileSpawner
 {
     private static GameObject _projectilePrefab;
 
     private static GameObject ProjectilePrefab => _projectilePrefab ??= Resources.Load<GameObject>("Prefabs/Projectile");
 
-    public static Projectile SpawnProjectile(ProjectileData data, Vector2 position)
-    {
-        var projectile = Object.Instantiate(
-            ProjectilePrefab,
-            position,
-            Quaternion.identity
-        ).GetComponent<Projectile>();
-
-        projectile.Initialize(data);
-
-        return projectile;
-    }
+    public static Projectile SpawnProjectile(ProjectileData data, Vector2 position) =>
+        InstantiateProjectile(position).Initialize(data);
 
     public static Projectile SpawnProjectile(
-        ProjectileConfig config,
-        Modifiers[] modifiers,
-        Vector2 position,
-        Direction direction,
-        int speed,
-        TeamCode target,
-        float damage
-    )
-    {
-        var projectile = Object.Instantiate(
+        ProjectileData data, 
+        Vector2 position, 
+        Modifiers[] modifiers
+    ) =>
+        InstantiateProjectile(position)
+        .Initialize(GetProjectileData(data, modifiers));
+
+    private static Projectile InstantiateProjectile(Vector2 position) =>
+        UnityEngine.Object.Instantiate(
             ProjectilePrefab,
             position,
             Quaternion.identity
         ).GetComponent<Projectile>();
 
-        projectile.Initialize(new(
-            config,
-            modifiers,
-            speed,
-            direction,
-            target,
-            damage
-        ));
-
-        return projectile;
+    private static ProjectileData GetProjectileData(ProjectileData data, Modifiers[] modifiers)
+    {
+        return new(
+            data.Config,
+            data.Target,
+            data.Direction,
+            data.Speed,
+            data.Damage,
+            data.Effects.Concat(
+                (modifiers ?? Array.Empty<Modifiers>())
+                    .SelectMany(m => m.Effects ?? Array.Empty<Effects>())
+            ).ToArray(),
+            data.NoCollideObjects
+        );
     }
 }

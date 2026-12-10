@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
   m_Name: Chinelo
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileConfig
-  _code: 8
-  _effects: 05000000
-  _sprite: {fileID: 3575663368584441301, guid: 8ae911bdd6987c044bbe40d8b1533289, type: 3}
-  _size: 0.75
-  _hitbox: {x: 0.8, y: 0.7}
+  _config:
+    _code: 8
+    _sprite: {fileID: 3575663368584441301, guid: 8ae911bdd6987c044bbe40d8b1533289, type: 3}
+    _size: 0.6
+    _hitbox: {x: 0.7241948, y: 0.7892511}
+    _knockBack: 4
+    _effects:
+    - _projectileEffects: 04000000
+      _defenseEffects: []

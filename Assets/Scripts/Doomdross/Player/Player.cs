@@ -36,6 +36,8 @@ public class Player : Singleton<Player>
         InputManager.OnReload += () => Combat.Reload();
         InputManager.OnSwitchWeapon += () => Combat.SwitchWeapons();
 
+        Combat.OnRecoil += _movement.AddImpulse;
+
         Combat.AddAmmo(ProjectileCode.Default, 200);
         Combat.AddAmmo(ProjectileCode.Shotgun, 10);
         Combat.AddAmmo(ProjectileCode.Sniper, 20);

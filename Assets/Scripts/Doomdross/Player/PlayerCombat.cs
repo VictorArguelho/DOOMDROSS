@@ -33,7 +33,7 @@ public class PlayerCombat : MonoBehaviour
     public event Action<WeaponCode> OnReleaseGun;
     public event Action<WeaponCode> OnReleaseMelee;
 
-    public event Action<float, Direction> OnRecoil;
+    public event Action<Direction, float> OnRecoil;
     public event Action<WeaponCode> OnAttack;
     public event Action<WeaponCode> OnReloadStart;
     public event Action<WeaponCode> OnReloadEnd;
@@ -221,8 +221,8 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
-    private void HandleRecoil(float force, Direction direction) =>
-    OnRecoil?.Invoke(force, direction);
+    private void HandleRecoil(Direction direction, float force) =>
+    OnRecoil?.Invoke(direction, force);
 
     private void HandleAttack(WeaponCode weaponCode) =>
         OnAttack?.Invoke(weaponCode);

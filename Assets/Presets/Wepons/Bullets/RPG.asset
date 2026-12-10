@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
   m_Name: RPG
   m_EditorClassIdentifier: Assembly-CSharp::BulletConfig
-  _code: 3
-  _effects: 05000000
-  _sprite: {fileID: 8848993070067138329, guid: ee124ddace0470b47946d7eafb976394, type: 3}
-  _size: 0.7
-  _hitbox: {x: 1.6, y: 0.8}
+  _config:
+    _code: 3
+    _sprite: {fileID: 8848993070067138329, guid: ee124ddace0470b47946d7eafb976394, type: 3}
+    _size: 0.7
+    _hitbox: {x: 1.4375, y: 0.3616557}
+    _knockBack: 5
+    _effects:
+    - _projectileEffects: 04000000
+      _defenseEffects: []

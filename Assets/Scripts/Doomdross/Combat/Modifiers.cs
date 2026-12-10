@@ -2,14 +2,14 @@
 using UnityEngine;
 
 [Serializable]
-public class Modifiers
+public struct Modifiers
 {
-    [SerializeField] private EffectCode[] _effects;
+    [SerializeField] private Effects[] _effects;
 
-    public EffectCode[] Effects => _effects;
+    public readonly Effects[] Effects => _effects;
 
-    public Modifiers(EffectCode[] effects)
+    public Modifiers(Effects[] effects)
     {
-        _effects = effects ?? Array.Empty<EffectCode>();
+        _effects = effects;
     }
 }

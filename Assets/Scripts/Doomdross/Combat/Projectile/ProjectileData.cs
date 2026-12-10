@@ -1,67 +1,44 @@
 ﻿using System;
+using System.Linq;
 using UnityEngine;
 
 public readonly struct ProjectileData
 {
-    public readonly Modifiers[] Modifiers { get; }
-    public readonly ProjectileCode Code { get; }
+    //Identification
+    public readonly ProjectileConfigData Config { get; }
     public readonly TeamCode Target { get; }
-    public readonly EffectCode[] Effects { get; }
-    public readonly Sprite Sprite { get; }
-    public readonly Vector2 Hitbox { get; }
-    public readonly float Size { get; }
+
+    //Projectile
     public readonly Direction Direction { get; }
-    public readonly int Speed { get; }
+    public readonly float Speed { get; }
     public readonly float Damage { get; }
+
+    //Effects
+    public readonly Effects[] Effects { get; }
     public readonly GameObject[] NoCollideObjects { get; }
 
     public ProjectileData(
-        ProjectileConfig config,
-        Modifiers[] modifiers,
-        int speed,
-        Direction direction,
+        ProjectileConfigData config,
         TeamCode target,
-        float damage,
-        GameObject[] noCollideObjects = null
-    )
-    {
-        Modifiers = modifiers ?? Array.Empty<Modifiers>();
-        Code = config.Code;
-        Target = target;
-        Effects = config.Effects ?? Array.Empty<EffectCode>();
-        Sprite = config.Sprite;
-        Hitbox = config.Hitbox;
-        Size = config.Size;
-        Direction = direction;
-        Speed = speed;
-        Damage = damage;
-        NoCollideObjects = noCollideObjects ?? Array.Empty<GameObject>();
-    }
 
-    public ProjectileData(
-        Modifiers[] modifiers,
-        ProjectileCode code,
-        TeamCode target,
-        EffectCode[] effects,
-        Sprite sprite,
-        Vector2 hitbox,
-        float size,
         Direction direction,
-        int speed,
+        float speed,
         float damage,
+
+        Effects[] modifiers,
         GameObject[] noCollideObjects = null
     )
     {
-        Modifiers = modifiers ?? Array.Empty<Modifiers>();
-        Code = code;
+        Config = config;
         Target = target;
-        Effects = effects ?? Array.Empty<EffectCode>();
-        Sprite = sprite;
-        Hitbox = hitbox;
-        Size = size;
+
         Direction = direction;
         Speed = speed;
         Damage = damage;
+
+        Effects = (config.Effects ?? Array.Empty<Effects>())
+            .Concat(modifiers ?? Array.Empty<Effects>())
+            .ToArray();
         NoCollideObjects = noCollideObjects ?? Array.Empty<GameObject>();
     }
 }

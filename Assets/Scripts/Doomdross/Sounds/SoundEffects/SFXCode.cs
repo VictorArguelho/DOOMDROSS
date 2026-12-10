@@ -51,5 +51,6 @@
 
     ShotMinigun,
 
-    AirWoosh
+    AirWoosh,
+    Explosion
 }

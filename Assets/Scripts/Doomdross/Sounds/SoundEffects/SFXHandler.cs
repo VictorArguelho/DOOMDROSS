@@ -33,6 +33,8 @@ public class SFXHandler : MonoBehaviour
 
         MapManager.OnDoorsOpen += HandleDoors;
         MapManager.OnDoorsClose += HandleDoors;
+
+        ExplosionSpawner.OnExplode += HandleExplosion;
     }
 
     private void HandleHoldWeapon(WeaponCode code)
@@ -181,4 +183,7 @@ public class SFXHandler : MonoBehaviour
 
     private void HandleDoors(Vector2Int roomPosition) =>
         SFXManager.PlaySFX(SFXCode.DoorsOpen);
+
+    private void HandleExplosion() =>
+        SFXManager.PlaySFX(SFXCode.Explosion);
 }

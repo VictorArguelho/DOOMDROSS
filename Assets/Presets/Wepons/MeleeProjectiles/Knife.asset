@@ -12,8 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50ded08f8651964e81c71e08fbfa678, type: 3}
   m_Name: Knife
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileConfig
-  _code: 7
-  _effects: 04000000
-  _sprite: {fileID: 1557142349, guid: 50217ccb1f570bd4da051380c016aa4b, type: 3}
-  _size: 0.8
-  _hitbox: {x: 1.1, y: 0.4}
+  _config:
+    _code: 7
+    _sprite: {fileID: 1557142349, guid: 50217ccb1f570bd4da051380c016aa4b, type: 3}
+    _size: 0.8
+    _hitbox: {x: 1, y: 0.261318}
+    _knockBack: 2
+    _effects:
+    - _projectileEffects: 
+      _defenseEffects:
+      - _effectCode: 1
+        _tickInterval: 1.5
+        _tickCount: 3
+        _icon: {fileID: 0}
+        _dealDamage: 1
+        _minDamage: 7
+        _maxDamage: 13
+        _speedRatio: 1
