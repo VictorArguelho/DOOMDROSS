@@ -9,6 +9,7 @@ public class Debug : Singleton<Debug>
     private static readonly string[] COMMANDS =
     {
         "spawnweapon",
+        "spawnenemy",
         "addammo",
 
         "opendoors",
@@ -42,6 +43,8 @@ public class Debug : Singleton<Debug>
                 return ExecuteSpawnWeapon(args, out response);
             case "addammo":
                 return ExecuteAddAmmo(args, out response);
+            case "spawnenemy":
+                return ExecuteSpawnEnemy(args, out response);
             case "opendoors":
                 return ExecuteOpenDoors(args, out response);
             case "nextfloor":
@@ -152,6 +155,34 @@ public class Debug : Singleton<Debug>
         Player.Combat.AddAmmo(projectileCode, amount);
 
         response = $"{amount} unidades de munição do tipo {projectileCode} adicionadas.";
+        return true;
+    }
+
+    private static bool ExecuteSpawnEnemy(string[] args, out string response)
+    {
+        response = "";
+
+        if (args.Length != 4)
+            return false;
+
+        if (!EnemyCodeExtensions.TryParse(args[1], out EnemyCode enemyCode))
+        {
+            response = "Código de inimigo não reconhecido.";
+            return true;
+        }
+
+        if (!int.TryParse(args[2], out int x) || !int.TryParse(args[3], out int y))
+        {
+            response = "Os argumentos de distancia do player devem ser valores inteiros.";
+            return true;
+        }
+
+        EnemySpawner.SpawnEnemy(
+            enemyCode,
+            Player.Instance.transform.position + new Vector3(x, y)
+        );
+
+        response = $"Um inimigo do tipo {enemyCode} foi spawnado a uma distancia X:{x} Y:{y} do player.";
         return true;
     }
 

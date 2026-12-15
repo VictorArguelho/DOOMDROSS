@@ -7,9 +7,7 @@ public class Movement : PausableBehaviour
 
     private float _speed = 1f;
     private float _speedModifier = 1f;
-    [SerializeField] private float _externalVelocityDecayRate = 14f;
-    [SerializeField] private float _externalVelocityCounterForce = 8f;
-
+    private float _externalVelocityDecayRate = 10f;
 
     public float Speed
     {
@@ -27,11 +25,6 @@ public class Movement : PausableBehaviour
         get => _externalVelocityDecayRate;
         set => _externalVelocityDecayRate = Mathf.Max(0f, value);
     }
-    public float ExternalVelocityCounterForce
-    {
-        get => _externalVelocityCounterForce;
-        set => _externalVelocityCounterForce = Mathf.Max(0f, value);
-    }
 
     public Vector2 ExternalVelocity { get; private set; }
     public Vector2 Velocity => Direction * Speed + ExternalVelocity;
@@ -44,12 +37,7 @@ public class Movement : PausableBehaviour
 
     protected override void UnpausedUpdate()
     {
-        float decayRate = ExternalVelocityDecayRate;
-
-        if (Vector2.Dot(Direction.Vector, ExternalVelocity) < 0f)
-            decayRate += ExternalVelocityCounterForce;
-
-        ExternalVelocity *= Mathf.Exp(-decayRate * Time.deltaTime);
+        ExternalVelocity *= Mathf.Exp(-ExternalVelocityDecayRate * Time.deltaTime);
 
         _rigidbody.linearVelocity = Velocity;
     }

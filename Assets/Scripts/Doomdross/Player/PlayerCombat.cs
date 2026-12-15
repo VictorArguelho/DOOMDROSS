@@ -4,15 +4,12 @@ using UnityEngine;
 [RequireComponent(typeof(AmmoStorage))]
 public class PlayerCombat : MonoBehaviour
 {
-    [SerializeField] private GunConfig _defaultGun;
-    [SerializeField] private MeleeConfig _defaultMelee;
-
     [SerializeField] private Holder _gunHolder;
     [SerializeField] private Holder _meleeHolder;
 
     private AmmoStorage _storage;
 
-    public WeaponTypeCode CurrentMainWeaponType { get; private set; }
+    public WeaponTypeCode CurrentMainWeaponType { get; private set; } = WeaponTypeCode.Gun;
     public WeaponCode CurrentGunCode { get; private set; }
     public WeaponCode CurrentMeleeCode { get; private set; }
     public Gun CurrentGun { get; private set; }
@@ -43,11 +40,6 @@ public class PlayerCombat : MonoBehaviour
     private void Awake()
     {
         _storage = GetComponent<AmmoStorage>();
-    }
-
-    private void Start()
-    {
-        GiveStartWeapons();
     }
 
     public void SetHoldDirection(Direction direction)
@@ -118,27 +110,21 @@ public class PlayerCombat : MonoBehaviour
     {
         if (CurrentMainWeaponType == WeaponTypeCode.Gun)
         {
-            _gunHolder.gameObject.SetActive(true);
-            _meleeHolder.gameObject.SetActive(false);
+            if (CurrentGun != null)
+                CurrentGun.GetComponent<SpriteRenderer>().enabled = true;
+
+            if (CurrentMelee != null)
+                CurrentMelee.GetComponent<SpriteRenderer>().enabled = false;
         }
 
         if (CurrentMainWeaponType == WeaponTypeCode.Melee)
         {
-            _gunHolder.gameObject.SetActive(false);
-            _meleeHolder.gameObject.SetActive(true);
+            if (CurrentGun != null)
+                CurrentGun.GetComponent<SpriteRenderer>().enabled = false;
+
+            if (CurrentMelee != null)
+                CurrentMelee.GetComponent<SpriteRenderer>().enabled = true;
         }
-    }
-
-    private void GiveStartWeapons()
-    {
-        CurrentMainWeaponType = WeaponTypeCode.Gun;
-        HoldWeapon(WeaponSpawner.SpawnGun(_defaultGun, new Vector2(999f, 999f)));
-
-        CurrentMainWeaponType = WeaponTypeCode.Melee;
-        HoldWeapon(WeaponSpawner.SpawnMelee(_defaultMelee, new Vector2(999f, 999f)));
-
-        CurrentMainWeaponType = WeaponTypeCode.Gun;
-        SetMain();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

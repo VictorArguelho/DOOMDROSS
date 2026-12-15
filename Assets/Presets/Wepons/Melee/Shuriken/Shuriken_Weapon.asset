@@ -22,4 +22,4 @@ MonoBehaviour:
   _knockback: 1
   _projectileSpeed: 14
   _attacksCount: 20
-  _reloadCooldown: 20
+  _reloadCooldown: 10

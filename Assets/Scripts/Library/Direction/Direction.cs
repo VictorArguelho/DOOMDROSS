@@ -12,6 +12,7 @@ public readonly struct Direction
     public static Direction Left => new(Vector2.left);
     public static Direction Right => new(Vector2.right);
     public static Direction Zero => new(Vector2.zero);
+    public static Direction Random => new(UnityEngine.Random.insideUnitCircle);
 
     public Direction(Vector2 vector)
     {

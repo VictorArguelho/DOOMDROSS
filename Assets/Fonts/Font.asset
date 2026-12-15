@@ -158,4 +158,6 @@ MonoBehaviour:
       value: {fileID: 4830219810074551288, guid: 24146394ca649214dbd986d7010af8f4, type: 3}
     - key: 37
       value: {fileID: 350933851, guid: 24146394ca649214dbd986d7010af8f4, type: 3}
+    - key: 32
+      value: {fileID: 0}
   _notFoundSprite: {fileID: -5196480314518052078, guid: 24146394ca649214dbd986d7010af8f4, type: 3}

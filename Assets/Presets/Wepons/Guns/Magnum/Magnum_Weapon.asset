@@ -16,10 +16,10 @@ MonoBehaviour:
   _projectileConfig: {fileID: 11400000, guid: d08b53136cde7a2468118ddd0d6b4ac4, type: 2}
   _weaponTypeCode: 1
   _weaponCode: 4
-  _damage: 30
-  _fireRate: 2
+  _damage: 20
+  _fireRate: 2.2
   _recoil: 1.3
   _knockback: 1.3
   _projectileSpeed: 20
   _attacksCount: 6
-  _reloadCooldown: 2
+  _reloadCooldown: 1

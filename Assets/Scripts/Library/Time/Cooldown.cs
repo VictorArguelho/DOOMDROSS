@@ -4,6 +4,7 @@ using UnityEngine;
 public class Cooldown : PausableBehaviour
 {
     private Timer _timer;
+    private bool _hasBeenStarted;
     private bool _endEventInvoked = true;
     private float _duration;
     private float _elapsed;
@@ -27,7 +28,7 @@ public class Cooldown : PausableBehaviour
     public bool IsOnCooldown => IsRunning && Elapsed < Duration;
     public bool IsReady => !IsOnCooldown;
     public float Remaining => Mathf.Max(0f, Duration - Elapsed);
-    public float Progress => Duration > 0f ? Mathf.Clamp01(Elapsed / Duration) : 1f;
+    public float Progress => _hasBeenStarted ? (Duration > 0f ? Mathf.Clamp01(Elapsed / Duration) : 1f) : 1f;
 
     public event Action OnCooldownStart;
     public event Action OnCooldownEnd;
@@ -87,6 +88,7 @@ public class Cooldown : PausableBehaviour
 
     public void RestartCooldown()
     {
+        _hasBeenStarted = true;
         IsRunning = true;
         _timer.Restart();
 
@@ -100,5 +102,10 @@ public class Cooldown : PausableBehaviour
     {
         IsRunning = false;
         _timer.StopTimer();
+    }
+
+    public void ClearOnCooldownEndInscriptions()
+    {
+        OnCooldownEnd = null;
     }
 }

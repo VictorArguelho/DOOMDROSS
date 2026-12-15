@@ -4,6 +4,9 @@ public readonly struct CombatHUDData
 {
     public readonly WeaponTypeCode MainWeaponType { get; }
 
+    public readonly bool HasGun { get; }
+    public readonly bool HasMelee { get; }
+
     public readonly Sprite MainWeaponSprite { get; }
     public readonly Sprite SecondaryWeaponSprite { get; }
 
@@ -19,6 +22,9 @@ public readonly struct CombatHUDData
     public CombatHUDData(
         WeaponTypeCode mainWeaponType,
 
+        bool hasGun,
+        bool hasMelee,
+
         Sprite mainWeaponSprite,
         Sprite secondaryWeaponSprite,
 
@@ -33,6 +39,9 @@ public readonly struct CombatHUDData
     )
     {
         MainWeaponType = mainWeaponType;
+
+        HasGun = hasGun;
+        HasMelee = hasMelee;
 
         MainWeaponSprite = mainWeaponSprite;
         SecondaryWeaponSprite = secondaryWeaponSprite;

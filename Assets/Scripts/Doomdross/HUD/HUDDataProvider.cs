@@ -30,6 +30,9 @@ public static class HUDDataProvider
         return new(
             mainWeaponType,
 
+            Combat.CurrentGun != null,
+            Combat.CurrentMelee != null,
+
             mainWeaponSprite,
             secondaryWeaponSprite,
 

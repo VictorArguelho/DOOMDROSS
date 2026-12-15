@@ -5,14 +5,12 @@ using UnityEngine;
 [RequireComponent(typeof(Movement))]
 public class Defense : PausableBehaviour
 {
-    private const float DEFAULT_IVULNERABILITY_TIME = 1f;
-
     private Movement _movement;
     private Cooldown _ivulnerabilityCooldown;
     private readonly HashSet<DefenseEffectCode> _currentEffectsCode = new();
     private readonly Dictionary<Effect, Cooldown> _currentEffects = new();
 
-    private float _ivulnerabilityTime = DEFAULT_IVULNERABILITY_TIME;
+    private float _ivulnerabilityTime = 0f;
 
     private int _maxLife;
     private int _currentLife;
@@ -30,7 +28,7 @@ public class Defense : PausableBehaviour
     public int CurrentLife
     {
         get => _currentLife;
-        set => _currentLife = Math.Clamp(value, 0, MaxLife);
+        private set => _currentLife = Math.Clamp(value, 0, MaxLife);
     }
     public int MissingLife => MaxLife - CurrentLife;
     public float Resistance
@@ -64,6 +62,9 @@ public class Defense : PausableBehaviour
         _movement = GetComponent<Movement>();
         _ivulnerabilityCooldown = CreateCooldown(_ivulnerabilityTime);
     }
+
+    public void HealAllLife() =>
+        CurrentLife = MaxLife;
 
     public void Heal(int amount)
     {
@@ -108,6 +109,12 @@ public class Defense : PausableBehaviour
         if (!TryTakeDamage(damage, direction, force))
             return false;
 
+        if (effects == null)
+            return true;
+
+        if (effects == Array.Empty<DefenseEffectData>())
+            return true;
+
         foreach (var effect in effects)
         {
             if (_currentEffectsCode.Contains(effect.EffectCode))
@@ -131,7 +138,7 @@ public class Defense : PausableBehaviour
 
         if (CurrentLife == 0)
             OnLifeOver?.Invoke();
-        else
+        else if (IvulnerabilityTime != 0f)
             _ivulnerabilityCooldown.RestartCooldown();
     }
 
