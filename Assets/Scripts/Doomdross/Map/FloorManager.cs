@@ -11,6 +11,7 @@ public class FloorManager : Singleton<FloorManager>
     public static bool IsDoorsOpen => Instance.CurrentRoom.IsDoorsOpen;
 
     public static event Action<Vector2Int, Direction> OnRoomChange;
+    public static event Action<Vector2Int> OnConclued;
     public static event Action<Vector2Int> OnDoorsOpen;
     public static event Action<Vector2Int> OnDoorsClose;
 
@@ -73,6 +74,7 @@ public class FloorManager : Singleton<FloorManager>
         room.OnPlayerExit += Goto;
         room.OnDoorsOpen += () => OnDoorsOpen?.Invoke(position);
         room.OnDoorsClose += () => OnDoorsClose?.Invoke(position);
+        room.OnConclued += () => OnConclued?.Invoke(position);
 
         _rooms.Add(position, room);
     }
@@ -88,5 +90,7 @@ public class FloorManager : Singleton<FloorManager>
             _currentRoomPosition, 
             new(direction * -1f)
         );
+
+        _rooms[_currentRoomPosition].PlayerEnter();
     }
 }

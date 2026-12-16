@@ -17,7 +17,8 @@ public class Fly : Enemy
 
     protected override void UnpausedUpdate()
     {
-        base.UnpausedUpdate();  
+        base.UnpausedUpdate();
+
         Renderer.flipX = ToPlayerDirection.Vector.x < 0f;
     }
 
@@ -29,11 +30,11 @@ public class Fly : Enemy
     }
 
     private float GetChangeDirectionTime() =>
-        Random.Range(0.1f, 0.2f);
+        Random.Range(0.2f, 0.3f);
 
     private Direction GetNewDirection()
     {
-        var randomForce = Random.Range(0.2f, 0.8f);
+        var randomForce = Random.Range(0.35f, 1f);
         return new(ToPlayerDirection + Direction.Random * randomForce);
     }
 }

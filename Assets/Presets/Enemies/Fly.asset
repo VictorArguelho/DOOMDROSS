@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
   _code: 0
   _speed: 2.8
-  _life: 60
+  _life: 45
   _damage: 2
   _knockback: 13
   _effect:

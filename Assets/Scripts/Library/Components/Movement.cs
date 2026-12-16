@@ -28,6 +28,7 @@ public class Movement : PausableBehaviour
 
     public Vector2 ExternalVelocity { get; private set; }
     public Vector2 Velocity => Direction * Speed + ExternalVelocity;
+    public bool Freeze { get; set; } = false;
 
     override protected void Awake()
     {
@@ -37,6 +38,12 @@ public class Movement : PausableBehaviour
 
     protected override void UnpausedUpdate()
     {
+        if (Freeze)
+        {
+            _rigidbody.linearVelocity = Vector2.zero;
+            return;
+        }
+
         ExternalVelocity *= Mathf.Exp(-ExternalVelocityDecayRate * Time.deltaTime);
 
         _rigidbody.linearVelocity = Velocity;

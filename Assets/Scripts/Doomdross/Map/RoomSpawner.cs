@@ -23,7 +23,7 @@ public class RoomSpawner : Singleton<RoomSpawner>
             0f
         );
         var roomComponent = room.AddComponent<Room>();
-        roomComponent.Initialize(config.RoomConfig, GetAdjacents(position, layout));
+        roomComponent.Initialize(config.RoomConfig, GetAdjacents(position, layout), position);
         return roomComponent;
     }
 

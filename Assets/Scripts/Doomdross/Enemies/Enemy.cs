@@ -8,8 +8,10 @@ using UnityEngine;
 public abstract class Enemy : PausableBehaviour
 {
     private const float LOW_SPEED_TIME_AFTER_HIT = 1f;
+    private const float TIME_TO_START_MOVE = 1f;
 
     [SerializeField] protected EnemyConfig _config;
+    private Cooldown _startMoveCooldown;
     private Cooldown _speedAfterHit;
     private Cooldown _emitSound;
 
@@ -17,6 +19,7 @@ public abstract class Enemy : PausableBehaviour
     protected Defense Defense { get; private set; }
     protected Movement Movement { get; private set; }
 
+    protected bool CanMove => !_startMoveCooldown.IsOnCooldown;
     protected Direction ToPlayerDirection => new(Player.Instance.transform.position - transform.position);
     protected float CurrentSpeed { get; private set; }
 
@@ -38,15 +41,19 @@ public abstract class Enemy : PausableBehaviour
 
         Movement.Speed = _config.Speed;
 
+        _startMoveCooldown = CreateCooldown(TIME_TO_START_MOVE);
         _speedAfterHit = CreateCooldown(LOW_SPEED_TIME_AFTER_HIT);
-
         _emitSound = CreateCooldown(GetEmitSoundTime());
+
+        _startMoveCooldown.StartCooldown();
         _emitSound.OnCooldownEnd += HandleEmitSound;
         _emitSound.StartCooldown();
     }
 
     protected override void UnpausedUpdate()
     {
+        Movement.Freeze = !CanMove;
+
         CurrentSpeed = _config.Speed * _speedAfterHit.Progress;
         Movement.Speed = CurrentSpeed;
     }
@@ -63,7 +70,7 @@ public abstract class Enemy : PausableBehaviour
             HitPlayer();
     }
 
-    protected void HitPlayer()
+    protected virtual void HitPlayer()
     {
         var attackSucefull = Player.Defense.TryTakeDamage(
             _config.Damage,

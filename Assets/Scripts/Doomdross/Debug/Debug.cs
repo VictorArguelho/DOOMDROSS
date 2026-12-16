@@ -179,7 +179,8 @@ public class Debug : Singleton<Debug>
 
         EnemySpawner.SpawnEnemy(
             enemyCode,
-            Player.Instance.transform.position + new Vector3(x, y)
+            Player.Instance.transform.position + new Vector3(x, y),
+            out var enemy
         );
 
         response = $"Um inimigo do tipo {enemyCode} foi spawnado a uma distancia X:{x} Y:{y} do player.";

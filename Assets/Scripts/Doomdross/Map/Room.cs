@@ -2,25 +2,72 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static UnityEngine.Rendering.STP;
 
 public class Room : MonoBehaviour
 {
     private static GameObject _wallPrefab;
     private static GameObject WallPrefab => _wallPrefab ??= Resources.Load<GameObject>("Prefabs/Wall");
 
+    private RoomConfig _config;
     private Door[] _doors;
 
+    private bool _playerHasBeenEntered;
+    private int _totalEnemies;
+    private int _killedEnemies;
+
+    public Vector2Int Position { get; private set; }
     public bool IsDoorsOpen { get; private set; }
 
     public event Action<Direction> OnPlayerExit;
+    public event Action OnConclued;
     public event Action OnDoorsOpen;
     public event Action OnDoorsClose;
 
-    public void Initialize(RoomConfig config, DirectionCode[] doors)
+    public void Initialize(RoomConfig config, DirectionCode[] doors, Vector2Int position)
     {
+        Position = position;
         CreateWalls(config.WallSprites);
         ConfigDoors(config.DoorOpenAnimation, doors);
         CreateGround(config.GroundSprites);
+
+        _config = config;
+    }
+
+    public void PlayerEnter()
+    {
+        if (!_playerHasBeenEntered)
+            PlayerEnterFirstTime();
+
+        _playerHasBeenEntered = true;
+    }
+
+    private void PlayerEnterFirstTime()
+    {
+        var enemies = RoomEnemyFactory.SpawnEnemies(
+            _config.Enemies,
+            Position,
+            _config.Difficulty
+        );
+
+        if (enemies == null || enemies == Array.Empty<Enemy>())
+            return;
+
+        _totalEnemies = enemies.Length;
+
+        foreach (var enemy in enemies)
+            enemy.OnDie += (enemyCode) => HandleEnemyDie();
+    }
+
+    private void HandleEnemyDie()
+    {
+        _killedEnemies++;
+
+        if (_killedEnemies >= _totalEnemies)
+        {
+            OpenDoors();
+            OnConclued?.Invoke();
+        }
     }
 
     public void OpenDoors()
