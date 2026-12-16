@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5779c535659732479a67abf57f66412, type: 3}
-  m_Name: Fly 1
+  m_Name: Worm
   m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
   _code: 0
-  _speed: 2.8
+  _speed: 1.8
   _life: 40
   _damage: 2
   _knockback: 13

@@ -2,39 +2,44 @@
 
 public class Fly : Enemy
 {
+    [Header("Fly Properties")]
+    [SerializeField] private float _minTimeToChangeDirection;
+    [SerializeField] private float _maxTimeToChangeDirection;
+    [SerializeField] private float _minForceOnChangeDirection;
+    [SerializeField] private float _maxForceOnChangeDirection;
+
     private Cooldown _changeDirection;
 
     protected override void Awake()
     {
         base.Awake();
 
-        Movement.Direction = GetNewDirection();
+        MoveDirection = GetNewDirection();
+        MoveForce = 1f;
 
         _changeDirection = CreateCooldown(GetChangeDirectionTime());
         _changeDirection.OnCooldownEnd += HandleChangeDirection;
-        _changeDirection.StartCooldown();
     }
 
-    protected override void UnpausedUpdate()
+    protected override void StartMove()
     {
-        base.UnpausedUpdate();
-
-        Renderer.flipX = ToPlayerDirection.Vector.x < 0f;
+        _changeDirection.StartCooldown();
     }
 
     private void HandleChangeDirection()
     {
-        Movement.Direction = GetNewDirection();
+        MoveDirection = GetNewDirection();
+
         _changeDirection.Duration = GetChangeDirectionTime();
         _changeDirection.RestartCooldown();
     }
 
-    private float GetChangeDirectionTime() =>
-        Random.Range(0.2f, 0.3f);
-
     private Direction GetNewDirection()
     {
-        var randomForce = Random.Range(0.35f, 1f);
+        var randomForce = Random.Range(_minForceOnChangeDirection, _maxForceOnChangeDirection);
         return new(ToPlayerDirection + Direction.Random * randomForce);
     }
+
+    private float GetChangeDirectionTime() =>
+        Random.Range(_minTimeToChangeDirection, _maxTimeToChangeDirection);
 }

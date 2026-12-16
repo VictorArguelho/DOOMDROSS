@@ -10,18 +10,23 @@ public abstract class Enemy : PausableBehaviour
     private const float LOW_SPEED_TIME_AFTER_HIT = 1f;
     private const float TIME_TO_START_MOVE = 1f;
 
-    [SerializeField] protected EnemyConfig _config;
+    [SerializeField] private EnemyConfig _config;
+
     private Cooldown _startMoveCooldown;
-    private Cooldown _speedAfterHit;
+    private Cooldown _lowSpeedAfterHit;
     private Cooldown _emitSound;
 
+    protected EnemyConfig Config => _config;
     protected SpriteRenderer Renderer { get; private set; }
     protected Defense Defense { get; private set; }
     protected Movement Movement { get; private set; }
 
-    protected bool CanMove => !_startMoveCooldown.IsOnCooldown;
     protected Direction ToPlayerDirection => new(Player.Instance.transform.position - transform.position);
-    protected float CurrentSpeed { get; private set; }
+    protected float CurrentSpeed => _config.Speed * _lowSpeedAfterHit.Progress * MoveForce;
+    protected bool IsInStartDelayToMove { get; private set; } = true;
+
+    protected Direction MoveDirection { get; set; }
+    protected float MoveForce { get; set; }
 
     public event Action<EnemyCode> OnDie;
     public event Action<EnemyCode> OnAttack;
@@ -42,20 +47,30 @@ public abstract class Enemy : PausableBehaviour
         Movement.Speed = _config.Speed;
 
         _startMoveCooldown = CreateCooldown(TIME_TO_START_MOVE);
-        _speedAfterHit = CreateCooldown(LOW_SPEED_TIME_AFTER_HIT);
+        _lowSpeedAfterHit = CreateCooldown(LOW_SPEED_TIME_AFTER_HIT);
         _emitSound = CreateCooldown(GetEmitSoundTime());
 
+        _startMoveCooldown.OnCooldownEnd += () => IsInStartDelayToMove = false;
+        _startMoveCooldown.OnCooldownEnd += StartMove;
         _startMoveCooldown.StartCooldown();
+
         _emitSound.OnCooldownEnd += HandleEmitSound;
         _emitSound.StartCooldown();
     }
 
+    protected abstract void StartMove();
+
     protected override void UnpausedUpdate()
     {
-        Movement.Freeze = !CanMove;
+        Renderer.flipX = ToPlayerDirection.Vector.x < 0f;
 
-        CurrentSpeed = _config.Speed * _speedAfterHit.Progress;
+        Movement.Freeze = IsInStartDelayToMove;
+
+        if (IsInStartDelayToMove)
+            return;
+
         Movement.Speed = CurrentSpeed;
+        Movement.Direction = MoveDirection;
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
@@ -80,10 +95,11 @@ public abstract class Enemy : PausableBehaviour
             out var effectWasApplied
         );
 
-        _speedAfterHit.RestartCooldown();
-
         if (attackSucefull)
+        {
             OnAttack?.Invoke(_config.Code);
+            _lowSpeedAfterHit.RestartCooldown();
+        }
     }
 
     private void HandleDie()
